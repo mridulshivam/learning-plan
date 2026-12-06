@@ -3,17 +3,31 @@
 ; Each following line is one topic. ML topics take 2 days (LEARN + BUILD) unless the line ends with [1d].
 ; PYTHON/SQL/DSA lines can end with " :: item; item; item": Python = questions, SQL = small project + drills, DSA = LeetCode problems.
 
-# PYTHON | NumPy | NumPy user guide; "From Python to NumPy" (Rougier, free); numpy-100 exercises (GitHub)
-ndarray internals: dtype, shape, strides, memory layout :: Create a (3,4) int8 array and print .strides, .itemsize and .nbytes; Show with np.shares_memory that arr.T and arr.reshape return views; Time iteration over a C-order vs F-order array and explain the difference
-Indexing: basic, fancy, boolean masks; views vs copies :: Select all even numbers above 10 from a 5x5 random matrix with a boolean mask; Swap two rows using fancy indexing; Prove with np.shares_memory which of slicing, fancy and boolean indexing return copies
+# PYTHON | Setup and Python refresher | Python official tutorial; Python Crash Course (Matthes), selected chapters; VS Code Python docs; Real Python
+Set up your workspace: Python 3.12, VS Code, venv, pip, Jupyter :: Install Python and VS Code and create a virtual environment called ml-env; pip install numpy pandas matplotlib jupyter then open a notebook and run print("hello"); Write down the commands to activate the environment and install a package
+Lists, tuples, dicts and sets: operations and when to use each :: Reverse a list, remove duplicates and sort a list of tuples by the second item; Count the characters in a string using a dict; Find the common elements of two lists using a set
+Functions: arguments, defaults, return values, lambda, scope :: Write a function with a default argument and another with *args and **kwargs; Sort a list of dicts using a lambda key; Predict the output of a function that changes a global vs a local variable then run it
+Comprehensions and loops the Python way :: Rewrite 3 for-loops as a list, a dict and a set comprehension; Use enumerate and zip to loop over two lists together; Generate all even squares below 100
+Files, exceptions and modules :: Read a text file line by line and count the words; Handle FileNotFoundError and ValueError with try and except; Split code into two files and import a function from one into the other
+
+# PYTHON | NumPy | NumPy user guide (Absolute Beginners section first); "From Python to NumPy" (Rougier, free); numpy-100 exercises (GitHub)
+Why NumPy: lists vs arrays, creating arrays :: Create arrays with array, zeros, ones, arange and linspace; Time summing 1M numbers with a list and with an array; Print shape, ndim, size and dtype of 3 arrays
+Shape and reshape: 1D, 2D, 3D arrays :: Turn arange(12) into a 3x4 and a 2x2x3 array and print each; Flatten a 2D array and transpose it; Predict the shape after each step on paper then check
+Indexing and slicing :: Select the first row, last column and middle 2x2 block of a 4x4 array; Reverse an array with slicing; Change a slice and check whether the original changes
+Math on arrays: element-wise operations and totals :: Add, multiply and square arrays without loops; Compute sum, mean, min, max and argmax for a whole array then per row and per column using axis; Convert an array of Celsius temperatures to Fahrenheit
+Boolean masks and filtering :: Select all values above the mean of an array; Replace negative numbers with 0 using a mask and again with np.where; Count how many values fall between 10 and 20
+Matplotlib quick start: line, scatter, histogram :: Plot y = x squared for x from -5 to 5; Draw a scatter plot of 100 random points and a histogram of 1000 random numbers; Add a title, axis labels and a legend then save the figure
 Broadcasting rules and vectorized thinking :: Z-score normalize each column of a matrix with no loops; Compute a 1000x1000 pairwise Euclidean distance matrix using broadcasting only; Predict the shape of (5,1,3)+(4,1) on paper, then check
-ufuncs, reductions, axis semantics :: Write a row-wise softmax with no loops; Compute a moving average using np.cumsum; Explain what keepdims=True fixes with an example
+Fancy indexing; views vs copies :: Select all even numbers above 10 from a 5x5 random matrix with a boolean mask; Swap two rows using fancy indexing; Prove with np.shares_memory which of slicing, fancy and boolean indexing return copies
+ufuncs, reductions and axis semantics in depth :: Write a row-wise softmax with no loops; Compute a moving average using np.cumsum; Explain what keepdims=True fixes with an example
 numpy.linalg: solve, SVD, eig, norms :: Solve a 3x3 linear system with np.linalg.solve and verify with A@x; Compute eigenvalues of a symmetric matrix and check A v = lambda v; Compress a grayscale image with a rank-k SVD and plot k=5, 20, 50
 Random Generator API, seeding, sampling distributions :: Use default_rng(42) to draw 10k Gaussian samples and compare sample mean and std with theory; Simulate 100k dice rolls and plot the histogram; Estimate pi by Monte Carlo
+ndarray internals: dtype, shape, strides, memory layout :: Create a (3,4) int8 array and print .strides, .itemsize and .nbytes; Show with np.shares_memory that arr.T and arr.reshape return views; Time iteration over a C-order vs F-order array and explain the difference
 einsum, tensordot, advanced reshaping and stacking :: Rewrite matmul, trace and a batch dot product using einsum; Reshape a (2,3,4) array to (4,6) via transpose and explain the memory order; Implement a batched matmul (32,10,5)@(32,5,7) three ways
 Performance: loops vs vectorization, memmap; build k-means in pure NumPy :: Time a Python loop vs a vectorized sum of squares for 10M numbers; Implement k-means in pure NumPy with no loops over points; Test on 3 Gaussian blobs and plot the clusters
 
 # PYTHON | Pandas and visualization | Python for Data Analysis 3e (McKinney); Effective Pandas (Matt Harrison); pandas user guide; Matplotlib docs; Fundamentals of Data Visualization (Wilke, free)
+First steps with pandas: read a CSV, head, info, describe, select columns, simple filters :: Load the Titanic or any CSV and print head, shape, dtypes and describe(); Select two columns and keep rows where age is above 30; Sort by a column and save the result to a new CSV
 Series/DataFrame and the Index model :: Build a DataFrame from a dict and from a CSV; Explain index alignment with a small arithmetic example; Use .info() and memory_usage(deep=True) to find the biggest column
 Selection: loc, iloc, boolean masks, query :: On the Titanic dataset select rows with 3 different conditions using loc, query and a mask; Get the top 5 by a column using nlargest; Explain the end-point difference between loc and iloc slicing
 Missing data, dtypes, categoricals :: Count NaNs per column and fill them with 3 different strategies; Convert a string column to category and measure the memory saved; Parse dates safely with errors="coerce"
@@ -69,14 +83,19 @@ FastAPI + PostgreSQL: SQLAlchemy 2.0 and Alembic migrations :: Connect with SQLA
 Docker for Python applications :: Write a multi-stage Dockerfile for your API; Run it with docker compose alongside Postgres; Shrink the image and note the size before and after
 Build: package a small library and publish it to TestPyPI :: Package a small utility library with tests and docs; Publish it to TestPyPI; Install it from TestPyPI in a fresh environment
 
-# SQL | Core SQL, fast track | pgexercises.com; Practical SQL 2e (DeBarros); PostgreSQL tutorial docs
-Run current PostgreSQL in Docker; psql mastery, catalogs (\d, information_schema), data types :: Mini project: start Postgres with docker run, create a database called learn and load the pgexercises sample schema; Use \dt, \d table, \l and \du, then list every column of one table from information_schema; Choose and justify types for money, time, IDs, text and flags
-Filtering, NULL logic, CASE, string and date functions :: Mini project: a customer cleanup script that finds NULL or empty emails, normalizes names with initcap and trim and buckets customers by signup age with CASE; Show 3 NULL surprises (NULL = NULL, NOT IN with NULL, COUNT of a column); Query with date_trunc and age()
+# SQL | Core SQL, fast track | pgexercises.com; SQLBolt (interactive lessons); Practical SQL 2e (DeBarros); PostgreSQL tutorial docs
+What a database is: tables, rows, columns, keys; install PostgreSQL and make your first table :: Mini project: install PostgreSQL with the official installer and open psql or pgAdmin; Create a database called learn and a students table with id, name and marks; Insert 5 rows and run SELECT * FROM students
+SELECT basics: columns, aliases, DISTINCT, ORDER BY, LIMIT :: Mini project: create a movies table of 20 rows and list titles with the newest first; Use aliases and DISTINCT to list the unique genres; Show only the top 5 rows with LIMIT
+WHERE filtering: comparisons, AND/OR/NOT, IN, BETWEEN, LIKE :: Mini project: filter the movies table 6 ways (year range, genre list, title pattern, rating cut-off, combined conditions, NOT); Write the same filter with IN and with OR; Explain what LIKE '%ab%' matches
+Data types and NULL: numbers, text, dates, booleans :: Mini project: create a table with one column of each common type and insert valid and invalid values to see the errors; Show 3 NULL surprises (NULL = NULL, NOT IN with NULL, COUNT of a column); Query the rows where a column IS NULL
+Built-in functions and CASE :: Mini project: a customer cleanup query using initcap, trim, lower and a CASE bucket for signup age; Use date_trunc and age() on a date column; Use COALESCE to replace NULLs
 Aggregation: GROUP BY, HAVING, FILTER clause :: Mini project: a sales summary with revenue per month and per category and the top 3 categories using HAVING; Use FILTER to get paid and refunded totals in one query; Find months with no sales using generate_series
-Joins: inner, outer, cross, self, semi and anti joins :: Mini project: model students, courses and enrollments and answer 6 questions using every join type; Write an anti-join (customers with no orders) 3 ways using LEFT JOIN, NOT EXISTS and NOT IN; Explain why a join can multiply rows
+Joins I: keys and INNER JOIN :: Mini project: create students, courses and enrollments tables with primary and foreign keys and join all three; Answer 3 questions using INNER JOIN; Explain what a foreign key prevents
+Joins II: LEFT, RIGHT, FULL, self and anti joins :: Mini project: model students, courses and enrollments and answer 6 questions using every join type; Write an anti-join (customers with no orders) 3 ways using LEFT JOIN, NOT EXISTS and NOT IN; Explain why a join can multiply rows
 Subqueries, EXISTS, set operations :: Mini project: find the top spender per country with a correlated subquery then rewrite it with a join; Compare EXISTS and IN on a larger table; Use UNION vs UNION ALL, EXCEPT and INTERSECT
 DDL and constraints: PK, FK, CHECK, UNIQUE, EXCLUDE, identity columns :: Mini project: design a library schema (books, authors, loans) with PK, FK, CHECK, UNIQUE and an EXCLUDE constraint to stop overlapping loans; Break each constraint on purpose and read the error; Explain identity columns and sequences
 INSERT/UPDATE/DELETE, RETURNING, ON CONFLICT upserts, MERGE :: Mini project: an idempotent CSV import using INSERT with ON CONFLICT DO UPDATE; Use RETURNING to get the inserted IDs; Rewrite the same import with MERGE and compare
+psql mastery and PostgreSQL in Docker; catalogs (\d, information_schema) :: Mini project: run Postgres in Docker with docker run and connect to it with psql, then load the pgexercises sample schema; Use \dt, \d table, \l and \du, then list every column of one table from information_schema; Choose and justify types for money, time, IDs, text and flags
 
 # SQL | Intermediate and advanced SQL | The Art of PostgreSQL (Fontaine); Modern SQL (modern-sql.com); PostgreSQL docs: SQL Language
 CTEs and recursive CTEs (trees and graphs in SQL) :: Mini project: an employees table with manager_id and a recursive CTE that prints the full org tree; Compute each employee's depth; Find all descendants of one manager
@@ -129,17 +148,22 @@ ELT pipeline orchestrated with Airflow or Prefect :: Mini project: a daily extra
 Slowly changing dimensions and incremental loads :: Mini project: SCD Type 2 for customers with valid_from, valid_to and is_current; An incremental load using a watermark; Test it with changing records
 Build: end-to-end warehouse for one dataset with a dashboard :: Mini project: a warehouse for one dataset with a Metabase or Streamlit dashboard of 5 charts; Document the model; Push it to GitHub
 
-# DSA | Foundations (arrays to binary search) | NeetCode roadmap (neetcode.io); cp-algorithms.com; CLRS as reference; C++ STL and Python collections docs
+# DSA | Foundations (Easy first, then Medium) | NeetCode roadmap (neetcode.io); cp-algorithms.com; CLRS as reference; C++ STL and Python collections docs
+Warm-up: arrays and strings in C++ and Python (all Easy) :: 1480 Running Sum of 1d Array; 217 Contains Duplicate; 242 Valid Anagram
 Hash maps and sets (unordered_map vs dict) :: 1 Two Sum; 49 Group Anagrams; 128 Longest Consecutive Sequence
-Prefix sums and array tricks :: 238 Product of Array Except Self; 560 Subarray Sum Equals K; 525 Contiguous Array
-Two pointers :: 15 3Sum; 11 Container With Most Water; 42 Trapping Rain Water
-Sliding window :: 3 Longest Substring Without Repeating Characters; 424 Longest Repeating Character Replacement; 76 Minimum Window Substring
-Stacks and monotonic stacks :: 739 Daily Temperatures; 84 Largest Rectangle in Histogram; 853 Car Fleet
-Queues and monotonic deque :: 232 Implement Queue using Stacks; 155 Min Stack; 239 Sliding Window Maximum
-Binary search on indices :: 33 Search in Rotated Sorted Array; 153 Find Minimum in Rotated Sorted Array; 981 Time Based Key-Value Store
+Prefix sums and array tricks :: 303 Range Sum Query - Immutable; 238 Product of Array Except Self; 560 Subarray Sum Equals K
+Two pointers I :: 125 Valid Palindrome; 167 Two Sum II - Input Array Is Sorted; 15 3Sum
+Two pointers II :: 283 Move Zeroes; 11 Container With Most Water; 42 Trapping Rain Water
+Sliding window I :: 121 Best Time to Buy and Sell Stock; 3 Longest Substring Without Repeating Characters; 424 Longest Repeating Character Replacement
+Sliding window II :: 567 Permutation in String; 438 Find All Anagrams in a String; 76 Minimum Window Substring
+Stacks :: 20 Valid Parentheses; 155 Min Stack; 739 Daily Temperatures
+Monotonic stacks :: 496 Next Greater Element I; 853 Car Fleet; 84 Largest Rectangle in Histogram
+Queues and monotonic deque :: 232 Implement Queue using Stacks; 933 Number of Recent Calls; 239 Sliding Window Maximum
+Binary search basics :: 704 Binary Search; 35 Search Insert Position; 74 Search a 2D Matrix
+Binary search on rotated arrays and structures :: 153 Find Minimum in Rotated Sorted Array; 33 Search in Rotated Sorted Array; 981 Time Based Key-Value Store
 Binary search on the answer :: 875 Koko Eating Bananas; 1011 Capacity To Ship Packages Within D Days; 4 Median of Two Sorted Arrays
 Sorting, comparators, partitioning :: 912 Sort an Array; 75 Sort Colors; 179 Largest Number
-Recursion and divide and conquer :: 50 Pow(x, n); 169 Majority Element; 240 Search a 2D Matrix II
+Recursion and divide and conquer :: 344 Reverse String; 50 Pow(x, n); 169 Majority Element
 
 # DSA | Linked lists | NeetCode roadmap; CLRS ch. 10
 Reversal and pointer manipulation :: 206 Reverse Linked List; 21 Merge Two Sorted Lists; 141 Linked List Cycle
@@ -171,7 +195,7 @@ Grid, word and partition search :: 79 Word Search; 131 Palindrome Partitioning; 
 Constraint satisfaction :: 51 N-Queens; 37 Sudoku Solver; 93 Restore IP Addresses
 
 # DSA | Graphs (new topic: go deep, implement everything in both languages) | NeetCode graph section; CLRS ch. 20-24; cp-algorithms.com; Striver graph series
-Representations, BFS and DFS in C++ and Python :: 133 Clone Graph; 797 All Paths From Source to Target; 547 Number of Provinces
+Representations, BFS and DFS in C++ and Python :: 1971 Find if Path Exists in Graph; 997 Find the Town Judge; 133 Clone Graph
 Grid graphs: flood fill and islands :: 200 Number of Islands; 695 Max Area of Island; 463 Island Perimeter
 Multi-source BFS :: 994 Rotting Oranges; 1091 Shortest Path in Binary Matrix; 542 01 Matrix
 Boundary and reverse flood fill :: 417 Pacific Atlantic Water Flow; 130 Surrounded Regions; 1020 Number of Enclaves
@@ -218,7 +242,11 @@ String algorithms: KMP, Z-function, rolling hash :: 28 Find the Index of the Fir
 Binary lifting and LCA queries :: 1483 Kth Ancestor of a Tree Node
 Design problems :: 460 LFU Cache; 380 Insert Delete GetRandom O(1); 432 All O`one Data Structure
 
-# ML | Phase 1: Math for ML | Mathematics for Machine Learning (Deisenroth, free PDF); MIT 18.06 (Strang); 3Blue1Brown Essence of Linear Algebra and Calculus; Harvard Stat 110 (Blitzstein)
+# ML | Phase 1: Math for ML | Mathematics for Machine Learning (Deisenroth, free PDF); MIT 18.06 (Strang); 3Blue1Brown Essence of Linear Algebra and Calculus; Harvard Stat 110 (Blitzstein); Khan Academy and StatQuest for any gap
+Data as numbers: features, labels and a train/test split on a tiny dataset [1d]
+Your first model: fit and predict with scikit-learn (LinearRegression, k-NN) on a toy dataset [1d]
+Math refreshed gently: functions, slopes, sums, logs and exponentials [1d]
+Vectors and matrices as data: arithmetic by hand and in NumPy
 Vectors, norms, inner products, geometry of linear maps
 Matrix multiplication, rank, column space, null space
 Linear systems and LU/QR decompositions
@@ -226,9 +254,12 @@ Eigenvalues, eigenvectors, diagonalization
 SVD and low-rank approximation
 Projections and least squares as geometry
 PCA derived from first principles
+Derivatives: slope intuition, rules and a numerical derivative in code
 Gradients, directional derivatives, multivariable calculus
 Chain rule, Jacobians, Hessians
 Matrix calculus: gradients of common ML losses
+Descriptive statistics: mean, median, variance, histograms
+Counting and basic probability: events, dice, coins and simulations
 Probability: axioms, conditioning, Bayes
 Random variables, expectation, variance, covariance
 Key distributions: Bernoulli, Binomial, Gaussian, Poisson, Beta, Dirichlet
@@ -284,6 +315,7 @@ Project 2/3: feature engineering and model zoo [1d]
 Project 3/3: ensembling, error analysis, GitHub write-up [1d]
 
 # ML | Phase 3: Deep learning | Karpathy Neural Networks: Zero to Hero; d2l.ai; Understanding Deep Learning (Prince, free); Stanford CS231n; PyTorch tutorials; Deep Learning (Goodfellow et al.), selected chapters
+One neuron by hand: weights, bias, activation on a tiny dataset [1d]
 Perceptron, MLP, universal approximation, forward pass in NumPy
 Backpropagation: derive it and build a micrograd-style autograd engine
 Loss functions, activations, initialization (Xavier, He)
@@ -316,6 +348,7 @@ Graph neural networks: message passing, GCN, GAT
 Self-supervised and contrastive learning: SimCLR, MoCo
 
 # ML | Phase 4: NLP and LLMs | Stanford CS224N; Stanford CS336 (LLMs from scratch); Build a Large Language Model From Scratch (Raschka); Hugging Face LLM course; Speech and Language Processing (Jurafsky, Martin); NLP with Transformers (Tunstall et al.)
+Text as data: strings, bag-of-words and a first text classifier [1d]
 Tokenization: BPE, WordPiece, SentencePiece (write a BPE tokenizer)
 Classical NLP: TF-IDF, BM25, n-gram LMs, perplexity
 BERT, GPT, T5: encoders, decoders, encoder-decoders
