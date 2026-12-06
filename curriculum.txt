@@ -1,0 +1,385 @@
+; FORMAT
+; "# TRACK | Module | Resources" starts a module (TRACK = PYTHON, ML, SQL, DSA).
+; Each following line is one topic. ML topics take 2 days (LEARN + BUILD) unless the line ends with [1d].
+; DSA lines look like "Topic :: problem; problem; problem" (LeetCode numbers).
+
+# PYTHON | NumPy | NumPy user guide; "From Python to NumPy" (Rougier, free); numpy-100 exercises (GitHub)
+ndarray internals: dtype, shape, strides, memory layout
+Indexing: basic, fancy, boolean masks; views vs copies
+Broadcasting rules and vectorized thinking
+ufuncs, reductions, axis semantics
+numpy.linalg: solve, SVD, eig, norms
+Random Generator API, seeding, sampling distributions
+einsum, tensordot, advanced reshaping and stacking
+Performance: loops vs vectorization, memmap; build k-means in pure NumPy
+
+# PYTHON | Pandas and visualization | Python for Data Analysis 3e (McKinney); Effective Pandas (Matt Harrison); pandas user guide; Matplotlib docs; Fundamentals of Data Visualization (Wilke, free)
+Series/DataFrame and the Index model
+Selection: loc, iloc, boolean masks, query
+Missing data, dtypes, categoricals
+groupby: split-apply-combine, agg, transform, filter
+merge, join, concat semantics and pitfalls
+Reshaping: pivot, melt, stack/unstack, MultiIndex
+Time series: DatetimeIndex, resample, rolling, shift
+String ops, apply vs vectorized, method chaining
+IO: CSV, Parquet, read_sql from PostgreSQL, chunked reads
+Performance: memory profiling, pyarrow dtypes, Polars intro
+Matplotlib object-oriented API; Seaborn for diagnostics
+Build: clean and explore a messy real dataset in one notebook
+
+# PYTHON | Standard library and scripting | Python docs: Library Reference; Python Module of the Week (PyMOTW); Automate the Boring Stuff (selected chapters)
+pathlib, os, shutil, tempfile
+collections: deque, Counter, defaultdict, ChainMap, namedtuple
+itertools in depth
+functools: lru_cache, partial, singledispatch, reduce
+re: regular expressions in depth
+json, csv, pickle; serialization pitfalls
+datetime, zoneinfo, time handling
+logging and argparse; build a real CLI tool
+subprocess, sys, signal; scheduling scripts (cron)
+heapq, bisect, array, struct
+sqlite3 and context managers
+unittest.mock and pytest fundamentals
+
+# PYTHON | Advanced Python | Fluent Python 2e (Ramalho); Effective Python (Slatkin); Python Cookbook 3e (Beazley, Jones); Real Python
+Data model: dunder methods and object protocols
+Iterators, generators, yield from
+Closures and decorators (with arguments, class-based)
+Context managers and contextlib
+Descriptors, properties, __slots__
+Metaclasses, __init_subclass__, class decorators
+Typing: generics, Protocol, TypedDict, mypy
+dataclasses, enum, pydantic
+MRO, multiple inheritance, mixins, ABCs
+Exception design and error-handling patterns
+Memory model: references, GC, weakref, tracemalloc
+Concurrency I: GIL, threading, concurrent.futures
+Concurrency II: multiprocessing, shared memory
+asyncio: event loop, tasks, gather, async generators
+Profiling: cProfile, line_profiler, py-spy
+Native speed: Numba, Cython, ctypes, pybind11 with your C++
+
+# PYTHON | Engineering practices | Architecture Patterns with Python (cosmicpython.com, free); Python Packaging User Guide; FastAPI docs; Real Python
+Environments and packaging: venv/uv, pyproject.toml, publishing
+pytest deep dive: fixtures, parametrization, coverage
+Code quality: ruff, black, pre-commit, GitHub Actions CI
+Design patterns in Python: strategy, factory, observer, adapter
+FastAPI: routing, pydantic, dependency injection
+FastAPI + PostgreSQL: SQLAlchemy 2.0 and Alembic migrations
+Docker for Python applications
+Build: package a small library and publish it to TestPyPI
+
+# SQL | Core SQL, fast track | pgexercises.com; Practical SQL 2e (DeBarros); PostgreSQL tutorial docs
+Run current PostgreSQL in Docker; psql mastery, catalogs (\d, information_schema), data types
+Filtering, NULL logic, CASE, string and date functions
+Aggregation: GROUP BY, HAVING, FILTER clause
+Joins: inner, outer, cross, self, semi and anti joins
+Subqueries, EXISTS, set operations
+DDL and constraints: PK, FK, CHECK, UNIQUE, EXCLUDE, identity columns
+INSERT/UPDATE/DELETE, RETURNING, ON CONFLICT upserts, MERGE
+
+# SQL | Intermediate and advanced SQL | The Art of PostgreSQL (Fontaine); Modern SQL (modern-sql.com); PostgreSQL docs: SQL Language
+CTEs and recursive CTEs (trees and graphs in SQL)
+Window functions I: ranking and partitions
+Window functions II: frames, lag/lead, running totals
+LATERAL joins, generate_series, set-returning functions
+GROUPING SETS, ROLLUP, CUBE, ordered-set and custom aggregates
+JSONB: operators, jsonpath, indexing
+Arrays, ranges, enums, composite and domain types
+Full-text search: tsvector, ranking, pg_trgm
+Views, materialized views, generated columns
+PL/pgSQL functions, procedures, triggers
+Build: analytics schema with 15 business queries on a real dataset
+
+# SQL | Schema design and transactions | Designing Data-Intensive Applications (Kleppmann) ch. 2-3, 7; PostgreSQL docs: Concurrency Control; Database System Concepts (normalization chapters)
+Normalization 1NF to BCNF and deliberate denormalization
+Modeling: ER to schema, many-to-many, soft deletes, temporal data
+Multi-tenant schemas and audit-log patterns
+ACID and isolation levels, demonstrated with two live sessions
+MVCC internals: xmin/xmax, snapshots, tuple visibility
+Locking: row locks, advisory locks, SKIP LOCKED, deadlocks
+VACUUM, autovacuum, bloat, HOT updates
+Partitioning: range, list, hash
+
+# SQL | Indexing and performance | Use The Index, Luke (free); PostgreSQL 14 Internals (Rogov, free PDF); PostgreSQL docs: Performance Tips; pganalyze blog
+B-tree internals; composite, partial, covering indexes
+Reading EXPLAIN (ANALYZE, BUFFERS) plans
+Planner statistics, ANALYZE, cardinality misestimates
+Join algorithms: nested loop, hash, merge
+GIN, GiST, BRIN, SP-GiST: when each wins
+Query rewriting, anti-patterns, pg_stat_statements
+Config tuning: shared_buffers, work_mem, WAL settings
+Build: optimize 5 slow queries on a 10M-row table from seconds to milliseconds
+
+# SQL | Operations and ML integration | PostgreSQL docs: Server Administration; pgvector README; Crunchy Data and pganalyze tutorials
+Roles, privileges, row-level security
+Backup and restore: pg_dump, pg_basebackup, PITR with WAL archiving
+Replication (streaming, logical), failover concepts, PgBouncer
+Postgres from Python: psycopg 3, SQLAlchemy 2.0, COPY bulk loading
+pgvector: embeddings, HNSW vs IVFFlat, hybrid search
+Postgres as a feature store; pandas to Postgres at scale
+Extensions: PostGIS, TimescaleDB, pg_cron
+Capstone: semantic search service on Postgres + pgvector
+
+# SQL | Analytics engineering | Designing Data-Intensive Applications ch. 3, 10; The Data Warehouse Toolkit (Kimball); DuckDB and dbt docs
+OLTP vs OLAP, columnar storage, star and snowflake schemas
+DuckDB and Parquet for local analytics
+dbt: models, tests, lineage
+ELT pipeline orchestrated with Airflow or Prefect
+Slowly changing dimensions and incremental loads
+Build: end-to-end warehouse for one dataset with a dashboard
+
+# DSA | Foundations (arrays to binary search) | NeetCode roadmap (neetcode.io); cp-algorithms.com; CLRS as reference; C++ STL and Python collections docs
+Hash maps and sets (unordered_map vs dict) :: 1 Two Sum; 49 Group Anagrams; 128 Longest Consecutive Sequence
+Prefix sums and array tricks :: 238 Product of Array Except Self; 560 Subarray Sum Equals K; 525 Contiguous Array
+Two pointers :: 15 3Sum; 11 Container With Most Water; 42 Trapping Rain Water
+Sliding window :: 3 Longest Substring Without Repeating Characters; 424 Longest Repeating Character Replacement; 76 Minimum Window Substring
+Stacks and monotonic stacks :: 739 Daily Temperatures; 84 Largest Rectangle in Histogram; 853 Car Fleet
+Queues and monotonic deque :: 232 Implement Queue using Stacks; 155 Min Stack; 239 Sliding Window Maximum
+Binary search on indices :: 33 Search in Rotated Sorted Array; 153 Find Minimum in Rotated Sorted Array; 981 Time Based Key-Value Store
+Binary search on the answer :: 875 Koko Eating Bananas; 1011 Capacity To Ship Packages Within D Days; 4 Median of Two Sorted Arrays
+Sorting, comparators, partitioning :: 912 Sort an Array; 75 Sort Colors; 179 Largest Number
+Recursion and divide and conquer :: 50 Pow(x, n); 169 Majority Element; 240 Search a 2D Matrix II
+
+# DSA | Linked lists | NeetCode roadmap; CLRS ch. 10
+Reversal and pointer manipulation :: 206 Reverse Linked List; 21 Merge Two Sorted Lists; 141 Linked List Cycle
+Fast/slow pointers and rearrangement :: 143 Reorder List; 19 Remove Nth Node From End of List; 142 Linked List Cycle II
+Design with linked lists :: 138 Copy List with Random Pointer; 146 LRU Cache; 25 Reverse Nodes in k-Group
+
+# DSA | Trees (new topic: go deep, implement everything in both languages) | NeetCode roadmap; CLRS ch. 12-13; Striver's tree playlist; cp-algorithms.com
+Binary tree structure and DFS traversals, recursive and iterative :: 94 Binary Tree Inorder Traversal; 104 Maximum Depth of Binary Tree; 226 Invert Binary Tree
+BFS and level-order variants :: 102 Binary Tree Level Order Traversal; 199 Binary Tree Right Side View; 103 Binary Tree Zigzag Level Order Traversal
+Tree recursion: return values vs globals :: 543 Diameter of Binary Tree; 110 Balanced Binary Tree; 124 Binary Tree Maximum Path Sum
+Comparing trees and subtrees :: 100 Same Tree; 572 Subtree of Another Tree; 101 Symmetric Tree
+BST properties and operations :: 98 Validate Binary Search Tree; 700 Search in a Binary Search Tree; 450 Delete Node in a BST
+Inorder tricks and BST iterators :: 230 Kth Smallest Element in a BST; 173 Binary Search Tree Iterator; 235 Lowest Common Ancestor of a BST
+LCA, paths, root-to-leaf problems :: 236 Lowest Common Ancestor of a Binary Tree; 112 Path Sum; 437 Path Sum III
+Constructing trees :: 105 Construct Binary Tree from Preorder and Inorder Traversal; 106 Construct Binary Tree from Inorder and Postorder Traversal; 108 Convert Sorted Array to Binary Search Tree
+Serialization, flattening, Morris traversal :: 297 Serialize and Deserialize Binary Tree; 114 Flatten Binary Tree to Linked List; 1448 Count Good Nodes in Binary Tree
+Self-balancing trees: AVL rotations (implement AVL in C++) :: 1382 Balance a Binary Search Tree; 1305 All Elements in Two Binary Search Trees; 897 Increasing Order Search Tree
+
+# DSA | Tries and heaps | NeetCode roadmap; CLRS ch. 6
+Trie :: 208 Implement Trie; 211 Design Add and Search Words Data Structure; 212 Word Search II
+Heaps and priority queues (heapq vs priority_queue) :: 703 Kth Largest Element in a Stream; 1046 Last Stone Weight; 973 K Closest Points to Origin
+Top-K and two-heap patterns :: 295 Find Median from Data Stream; 621 Task Scheduler; 355 Design Twitter
+Merging and scheduling with heaps :: 23 Merge k Sorted Lists; 767 Reorganize String; 502 IPO
+
+# DSA | Backtracking | NeetCode roadmap; Striver recursion/backtracking sheet
+Subsets and combinations :: 78 Subsets; 90 Subsets II; 39 Combination Sum
+Permutations and pruning :: 46 Permutations; 47 Permutations II; 40 Combination Sum II
+Grid, word and partition search :: 79 Word Search; 131 Palindrome Partitioning; 17 Letter Combinations of a Phone Number
+Constraint satisfaction :: 51 N-Queens; 37 Sudoku Solver; 93 Restore IP Addresses
+
+# DSA | Graphs (new topic: go deep, implement everything in both languages) | NeetCode graph section; CLRS ch. 20-24; cp-algorithms.com; Striver graph series
+Representations, BFS and DFS in C++ and Python :: 133 Clone Graph; 797 All Paths From Source to Target; 547 Number of Provinces
+Grid graphs: flood fill and islands :: 200 Number of Islands; 695 Max Area of Island; 463 Island Perimeter
+Multi-source BFS :: 994 Rotting Oranges; 1091 Shortest Path in Binary Matrix; 542 01 Matrix
+Boundary and reverse flood fill :: 417 Pacific Atlantic Water Flow; 130 Surrounded Regions; 1020 Number of Enclaves
+Cycle detection, directed and undirected :: 207 Course Schedule; 802 Find Eventual Safe States
+Topological sort: Kahn and DFS :: 210 Course Schedule II; 953 Verifying an Alien Dictionary; 310 Minimum Height Trees
+Bipartite graphs and coloring :: 785 Is Graph Bipartite?; 886 Possible Bipartition
+Union-Find with rank and path compression :: 684 Redundant Connection; 721 Accounts Merge; 990 Satisfiability of Equality Equations
+Unweighted shortest paths and word graphs :: 127 Word Ladder; 752 Open the Lock; 433 Minimum Genetic Mutation
+Dijkstra :: 743 Network Delay Time; 1631 Path With Minimum Effort; 778 Swim in Rising Water
+Bellman-Ford and BFS with state :: 787 Cheapest Flights Within K Stops; 1129 Shortest Path with Alternating Colors
+Minimum spanning trees: Kruskal and Prim :: 1584 Min Cost to Connect All Points; 1489 Find Critical and Pseudo-Critical Edges in MST
+Floyd-Warshall and weighted relations :: 1334 Find the City With the Smallest Number of Neighbors; 399 Evaluate Division
+Eulerian paths, bridges, SCC (Tarjan, Kosaraju) :: 332 Reconstruct Itinerary; 1192 Critical Connections in a Network
+
+# DSA | Dynamic programming | NeetCode DP section; Errichto and Striver DP series; CLRS ch. 14; Atcoder DP contest (practice set)
+From recursion to memoization to tabulation :: 70 Climbing Stairs; 509 Fibonacci Number; 746 Min Cost Climbing Stairs
+1D DP I :: 198 House Robber; 213 House Robber II; 91 Decode Ways
+1D DP II :: 322 Coin Change; 139 Word Break; 152 Maximum Product Subarray
+LIS and its patterns :: 300 Longest Increasing Subsequence; 673 Number of Longest Increasing Subsequence; 354 Russian Doll Envelopes
+Palindromic DP :: 5 Longest Palindromic Substring; 647 Palindromic Substrings; 516 Longest Palindromic Subsequence
+0/1 knapsack :: 416 Partition Equal Subset Sum; 494 Target Sum; 474 Ones and Zeroes
+Unbounded knapsack :: 518 Coin Change II; 377 Combination Sum IV; 279 Perfect Squares
+Grid DP :: 62 Unique Paths; 64 Minimum Path Sum; 221 Maximal Square
+2D string DP :: 1143 Longest Common Subsequence; 72 Edit Distance; 115 Distinct Subsequences
+Hard string DP :: 97 Interleaving String; 10 Regular Expression Matching; 44 Wildcard Matching
+State-machine DP (stocks) :: 121 Best Time to Buy and Sell Stock; 309 Best Time to Buy and Sell Stock with Cooldown; 188 Best Time to Buy and Sell Stock IV
+Interval DP :: 312 Burst Balloons; 1547 Minimum Cost to Cut a Stick; 96 Unique Binary Search Trees
+DP on trees :: 337 House Robber III; 968 Binary Tree Cameras; 834 Sum of Distances in Tree
+Bitmask DP :: 698 Partition to K Equal Sum Subsets; 847 Shortest Path Visiting All Nodes; 1125 Smallest Sufficient Team
+DP optimization and digit DP :: 233 Number of Digit One; 1235 Maximum Profit in Job Scheduling; 329 Longest Increasing Path in a Matrix
+
+# DSA | Greedy, intervals, math, bits | NeetCode roadmap; cp-algorithms.com
+Greedy I :: 53 Maximum Subarray; 55 Jump Game; 45 Jump Game II
+Greedy II :: 134 Gas Station; 763 Partition Labels; 135 Candy
+Intervals :: 56 Merge Intervals; 57 Insert Interval; 435 Non-overlapping Intervals
+Number theory: gcd, sieve, modular arithmetic :: 204 Count Primes; 43 Multiply Strings; 202 Happy Number
+Bit manipulation :: 136 Single Number; 191 Number of 1 Bits; 338 Counting Bits
+Matrix and simulation :: 48 Rotate Image; 54 Spiral Matrix; 73 Set Matrix Zeroes
+
+# DSA | Advanced structures and design | cp-algorithms.com; CLRS ch. 14-15; Competitive Programmer's Handbook (Laaksonen, free)
+Segment tree: point update, range query :: 307 Range Sum Query - Mutable; 315 Count of Smaller Numbers After Self; 699 Falling Squares
+Fenwick tree (BIT) :: 493 Reverse Pairs; 1649 Create Sorted Array through Instructions; 327 Count of Range Sum
+String algorithms: KMP, Z-function, rolling hash :: 28 Find the Index of the First Occurrence in a String; 214 Shortest Palindrome; 187 Repeated DNA Sequences
+Binary lifting and LCA queries :: 1483 Kth Ancestor of a Tree Node
+Design problems :: 460 LFU Cache; 380 Insert Delete GetRandom O(1); 432 All O`one Data Structure
+
+# ML | Phase 1: Math for ML | Mathematics for Machine Learning (Deisenroth, free PDF); MIT 18.06 (Strang); 3Blue1Brown Essence of Linear Algebra and Calculus; Harvard Stat 110 (Blitzstein)
+Vectors, norms, inner products, geometry of linear maps
+Matrix multiplication, rank, column space, null space
+Linear systems and LU/QR decompositions
+Eigenvalues, eigenvectors, diagonalization
+SVD and low-rank approximation
+Projections and least squares as geometry
+PCA derived from first principles
+Gradients, directional derivatives, multivariable calculus
+Chain rule, Jacobians, Hessians
+Matrix calculus: gradients of common ML losses
+Probability: axioms, conditioning, Bayes
+Random variables, expectation, variance, covariance
+Key distributions: Bernoulli, Binomial, Gaussian, Poisson, Beta, Dirichlet
+Multivariate Gaussian
+LLN, CLT, concentration inequalities
+MLE and MAP, and how they produce loss functions
+Information theory: entropy, KL divergence, cross-entropy, mutual information
+Estimators, bias-variance, confidence intervals
+Hypothesis testing, multiple comparisons, A/B test basics
+Bayesian inference and conjugate priors
+Convex optimization, gradient descent convergence
+Lagrange multipliers, KKT, duality
+SGD, momentum, Adam: implement each
+Markov chains and MCMC (Metropolis-Hastings)
+Linear regression three ways: normal equation, GD, SGD [1d]
+
+# ML | Phase 2: Classical machine learning | ISLP (An Introduction to Statistical Learning with Python, free); Hands-On ML 3e (Géron); Stanford CS229 notes; Probabilistic Machine Learning: An Introduction (Murphy, free); scikit-learn user guide
+ML workflow: splits, leakage, sklearn pipelines
+Linear regression in depth: assumptions, diagnostics, statsmodels
+Regularization: ridge, lasso, elastic net
+Logistic regression and softmax from scratch
+Evaluation: precision/recall, ROC-AUC, PR curves, log loss, calibration
+Cross-validation: stratified, grouped, time-series splits
+Feature engineering: encodings, scaling, interactions, target encoding
+Missing and imbalanced data: class weights, SMOTE, thresholding
+k-NN, distance metrics, curse of dimensionality
+Naive Bayes, LDA, QDA: generative vs discriminative
+SVM I: max margin and hinge loss
+SVM II: kernels and the dual form
+Decision trees from scratch: Gini, entropy, pruning
+Bagging and random forests, OOB error
+Gradient boosting derived as functional gradient descent
+XGBoost, LightGBM, CatBoost: internals and tuning
+Hyperparameter search: random, Bayesian (Optuna)
+Interpretation: permutation importance, PDP, SHAP, LIME
+Clustering: k-means, k-means++, evaluation
+Gaussian mixtures and the EM algorithm
+Hierarchical, DBSCAN, spectral clustering
+t-SNE, UMAP, manifold learning
+Anomaly detection: isolation forest, one-class SVM
+Time series: stationarity, ARIMA, exponential smoothing
+Time series with ML: lag features, walk-forward validation
+Recommender systems: collaborative filtering, matrix factorization
+Learning to rank: LambdaMART
+Probabilistic graphical models: Bayesian networks, HMMs
+Gaussian processes and Bayesian optimization
+Causal inference: confounding, propensity scores, uplift
+Experiment design: power, sequential testing
+Statistical learning theory: VC dimension, generalization bounds
+Ensembling: stacking, blending, Kaggle tabular tricks
+Project 1/3: Kaggle tabular competition, EDA and baseline [1d]
+Project 2/3: feature engineering and model zoo [1d]
+Project 3/3: ensembling, error analysis, GitHub write-up [1d]
+
+# ML | Phase 3: Deep learning | Karpathy Neural Networks: Zero to Hero; d2l.ai; Understanding Deep Learning (Prince, free); Stanford CS231n; PyTorch tutorials; Deep Learning (Goodfellow et al.), selected chapters
+Perceptron, MLP, universal approximation, forward pass in NumPy
+Backpropagation: derive it and build a micrograd-style autograd engine
+Loss functions, activations, initialization (Xavier, He)
+PyTorch fundamentals: tensors, autograd, devices
+nn.Module, Dataset/DataLoader, training loop, checkpointing
+Optimizers: SGD, momentum, RMSprop, Adam, AdamW; schedules and warmup
+Regularization: dropout, weight decay, early stopping, label smoothing
+Normalization: BatchNorm, LayerNorm, GroupNorm
+Debugging training: Karpathy's recipe, overfit one batch, gradient checks
+Experiment tracking with Weights & Biases; reproducibility [1d]
+Convolutions: arithmetic, receptive fields, conv from scratch
+CNN architectures: LeNet, VGG, ResNet and skip connections
+Modern CNNs and transfer learning: EfficientNet, ConvNeXt
+Project 1/2: custom image classifier, data pipeline and baseline [1d]
+Project 2/2: fine-tuning, error analysis, Gradio demo [1d]
+RNNs, vanishing gradients, LSTM, GRU
+Seq2seq and attention
+Self-attention, multi-head attention, positional encodings
+The transformer block built from scratch in PyTorch
+Project 1/3: character-level GPT in the style of nanoGPT, data and model [1d]
+Project 2/3: training loop and sampling [1d]
+Project 3/3: scale up, ablations, write-up [1d]
+Embeddings: word2vec, GloVe, learned embeddings
+Autoencoders and VAEs (derive the ELBO)
+GANs: training dynamics, WGAN
+Diffusion models: DDPM derivation and implementation
+Mixed precision, gradient accumulation, torch.compile
+Distributed training: DDP, FSDP, DeepSpeed concepts, GPU memory math
+Graph neural networks: message passing, GCN, GAT
+Self-supervised and contrastive learning: SimCLR, MoCo
+
+# ML | Phase 4: NLP and LLMs | Stanford CS224N; Stanford CS336 (LLMs from scratch); Build a Large Language Model From Scratch (Raschka); Hugging Face LLM course; Speech and Language Processing (Jurafsky, Martin); NLP with Transformers (Tunstall et al.)
+Tokenization: BPE, WordPiece, SentencePiece (write a BPE tokenizer)
+Classical NLP: TF-IDF, BM25, n-gram LMs, perplexity
+BERT, GPT, T5: encoders, decoders, encoder-decoders
+Hugging Face ecosystem: transformers, datasets, tokenizers, Trainer
+Fine-tuning for classification, NER, QA
+Scaling laws, compute-optimal training, data curation
+Pretraining pipeline: cleaning, dedup, packing, training a small LM
+Modern LLM architecture: RoPE, GQA, RMSNorm, SwiGLU, MoE
+Decoding: greedy, beam, top-k/top-p, temperature, constrained decoding
+Inference optimization: KV cache, quantization, vLLM, speculative decoding
+Supervised fine-tuning and chat templates
+LoRA and QLoRA: fine-tune a 7B model on one GPU
+Preference optimization: RLHF, PPO, DPO, GRPO
+LLM evaluation: benchmarks, LLM-as-judge, contamination
+Prompting, structured outputs, function calling
+RAG I: chunking, embeddings, vector search with pgvector
+RAG II: hybrid search, reranking, query rewriting
+RAG III: evaluation (Ragas), failure analysis, GraphRAG overview
+Agents: ReAct, tool use, planning, memory (build one from scratch)
+Multi-agent systems, MCP, orchestration, guardrails
+Project 1/3: production RAG app, ingestion and retrieval on Postgres [1d]
+Project 2/3: generation, evaluation harness [1d]
+Project 3/3: FastAPI, Docker, eval report [1d]
+Multimodal models: CLIP, vision-language models
+Speech: Whisper, ASR and TTS basics [1d]
+LLM security: prompt injection, jailbreaks, data leakage [1d]
+Project 1/2: domain fine-tune of a small LLM, data and training [1d]
+Project 2/2: evaluation and write-up [1d]
+
+# ML | Phase 5: Vision, RL and specialization | Stanford CS231n; Computer Vision: Algorithms and Applications (Szeliski, free); Sutton and Barto (free); OpenAI Spinning Up; Hugging Face Deep RL course
+Classical CV with OpenCV: filters, features, geometry
+Object detection: R-CNN family, YOLO, mAP
+Segmentation: U-Net, Mask R-CNN, SAM
+Vision transformers: ViT, Swin, DINOv2
+RL foundations: MDPs, Bellman equations, dynamic programming
+Monte Carlo and TD learning, Q-learning
+Deep Q-Networks
+Policy gradients: REINFORCE, actor-critic, PPO from scratch
+Project: train an RL agent on a Gymnasium environment [1d]
+Uncertainty in deep learning: MC dropout, ensembles, conformal prediction
+Responsible AI: fairness metrics, bias audits, model cards [1d]
+Pick your specialization and plan an 8-week deep dive [1d]
+
+# ML | Phase 6: MLOps, systems and capstone | Designing Machine Learning Systems (Chip Huyen); Made With ML; Full Stack Deep Learning; MLOps Zoomcamp (DataTalks.Club); Google Rules of Machine Learning
+ML system design: requirements, data, features, serving, monitoring
+Data pipelines, orchestration, data validation (Pandera, Great Expectations)
+Experiment and model management: MLflow, DVC, model registry
+Model serving: FastAPI, batching, ONNX, Triton
+Containers and Kubernetes basics for ML
+CI/CD for ML: tests for data and models
+Cloud ML: SageMaker or Vertex AI, cost control
+Monitoring: data drift, concept drift, alerting (Evidently)
+Feature stores and online/offline consistency
+GPU programming mental model: CUDA basics, Triton kernels, profiling
+Scaling data: Spark, Polars, DuckDB, Ray
+Open source contribution: from reading the issue tracker to your first PR [1d]
+Capstone 1: problem, metrics, system diagram [1d]
+Capstone 2: data collection and baseline [1d]
+Capstone 3: modeling iteration [1d]
+Capstone 4: modeling iteration and evaluation [1d]
+Capstone 5: serving API [1d]
+Capstone 6: monitoring and CI/CD [1d]
+Capstone 7: technical blog post and README [1d]
+Interview prep: ML fundamentals and derivations [1d]
+Interview prep: deep learning and LLM questions [1d]
+Interview prep: ML system design mock [1d]
+Portfolio: polish GitHub, resume, LinkedIn [1d]
