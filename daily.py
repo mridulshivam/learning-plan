@@ -6,6 +6,7 @@
   python daily.py --syllabus        write SYLLABUS.md with every module and topic dated
 """
 import argparse
+import html as H
 import os
 import re
 import smtplib
@@ -23,28 +24,26 @@ BREAKS = [
     # (date(2027, 4, 20), date(2027, 5, 5)),
 ]
 HERE = Path(__file__).parent
-ORDER = ["PYTHON", "ML", "SQL", "DSA"]
-TITLES = {
-    "PYTHON": "PYTHON",
-    "ML": "AI / ML",
-    "SQL": "POSTGRESQL",
-    "DSA": "DSA - LeetCode (C++ and Python)",
-}
+ORDER = ["PYTHON", "SQL", "ML", "DSA"]
+TITLES = {"PYTHON": "PYTHON", "SQL": "POSTGRESQL", "ML": "AI / ML", "DSA": "DSA (C++ AND PYTHON)"}
 DEFAULT_SPAN = {"ML": 2}  # ML topics: day 1 LEARN, day 2 BUILD (override with [1d])
-PRACTICE = {
-    "PYTHON": "Practice: write 3 snippets using today's concept, then do 1 Exercism "
-              "(Python track) exercise or rewrite an old script with it.",
-    "SQL": "Practice: 3 queries on today's topic from pgexercises.com, LeetCode Database "
-           "(choose PostgreSQL) or DataLemur. Run EXPLAIN ANALYZE on at least one.",
-    "DSA": "Solve each in C++ first, then re-solve at least one in Python. Fewer than 3 listed? "
-           "Add one from the topic's LeetCode tag. Stuck 30 min? Read the editorial, then "
-           "re-implement from scratch tomorrow. Log time and mistakes.",
+ITEMS_TITLE = {"PYTHON": "Questions to solve", "SQL": "Small project / hands-on work",
+               "DSA": "LeetCode problems to solve"}
+TIPS = {
+    "PYTHON": "Write each answer as a runnable .py file and commit it to your repo.",
+    "SQL": "Keep the work as a commented .sql file in your repo. Run EXPLAIN ANALYZE on at least one query.",
+    "DSA": "Solve each in C++ first, then re-solve at least one in Python. Stuck 30 min? Read the "
+           "editorial, then re-implement from scratch tomorrow. Log time and mistakes.",
 }
 ML_PARTS = [
     "LEARN day: read the resource, derive the math on paper, write a 5-line summary and 3 flashcards.",
-    "BUILD day: implement from scratch (NumPy/PyTorch), compare with the library version, "
-    "push the notebook to GitHub.",
+    "BUILD day (mini project): implement this from scratch in NumPy or PyTorch, compare with the "
+    "library version, and push the notebook to GitHub.",
 ]
+REVTIP = {
+    "PYTHON": "Spend the rest of the slot on your capstone, a library you are packaging, or an open-source contribution.",
+    "SQL": "Then do 2 Hard SQL problems (DataLemur / StrataScratch) or tune queries in your capstone database.",
+}
 TAIL = {
     "PYTHON": "Python track complete. Use this slot for capstone code, packaging a library, "
               "or your open-source contribution.",
@@ -96,53 +95,142 @@ def load():
     return tracks
 
 
-def block(track, e):
+COLORS = {"PYTHON": "#2563eb", "SQL": "#0f766e", "ML": "#7c3aed", "DSA": "#ea580c"}
+
+
+def lc_url(problem):
+    title = problem.split(" ", 1)[1]
+    slug = re.sub(r"[^a-z0-9 -]", "", title.lower()).strip().replace(" ", "-")
+    return "https://leetcode.com/problems/" + re.sub(r"-+", "-", slug) + "/"
+
+
+def sec(track, label=None, module="", topic="", resources="", items_title="", items=None,
+        links=None, tip_title="", tip="", bullets_title="", bullets=None):
+    return dict(track=track, label=label or TITLES[track], module=module, topic=topic,
+                resources=resources, items_title=items_title, items=items or [], links=links or [],
+                tip_title=tip_title, tip=tip, bullets_title=bullets_title, bullets=bullets or [])
+
+
+def section(track, e):
     tag = f" (part {e['part'] + 1}/{e['span']})" if e["span"] > 1 else ""
-    out = [f"== {TITLES[track]} | {e['module']} ==", f"Today: {e['topic']}{tag}",
-           f"Resources: {e['resources']}"]
+    kw = dict(module=e["module"], topic=e["topic"] + tag, resources=e["resources"])
     if track == "ML":
-        out.append(ML_PARTS[e["part"]] if e["span"] == 2 else
-                   "Single-day topic: learn and build in one sitting; push code and notes to GitHub.")
-    elif track == "DSA":
-        out += ["Solve:"] + [f"  - LC {p}" for p in e["problems"]] + [PRACTICE["DSA"]]
-    else:
-        out.append(PRACTICE[track])
-    return "\n".join(out)
+        tip = ML_PARTS[e["part"]] if e["span"] == 2 else \
+            "Single-day topic: learn and build in one sitting; push code and notes to GitHub."
+        return sec(track, tip_title="Today's work", tip=tip, **kw)
+    if track == "DSA":
+        return sec(track, items_title=ITEMS_TITLE["DSA"], links=e["problems"],
+                   tip_title="How to practice", tip=TIPS["DSA"], **kw)
+    return sec(track, items_title=ITEMS_TITLE[track], items=e["problems"],
+               tip_title="Tip", tip=TIPS[track], **kw)
 
 
 def dsa_revision(tracks, idx):
     base = tracks["DSA"]
     e = base[(idx - len(base)) % len(base)]
-    redo = "; ".join(f"LC {p}" for p in e["problems"]) or "your notes for this pattern"
-    return (f"== {TITLES['DSA']} | Mastery phase ==\nRevisit: {e['topic']}\n"
-            f"Redo cold in the other language: {redo}\n"
-            "Then solve 3 NEW problems (Medium/Hard) on this pattern: LeetCode tag, "
-            "NeetCode 150 / Striver sheets, or Google/Amazon company lists.")
+    return sec("DSA", module="Mastery phase", topic="Revisit: " + e["topic"],
+               items_title="Redo cold in the other language", links=e["problems"],
+               tip_title="Then", tip="Solve 3 NEW Medium/Hard problems on this pattern "
+               "(LeetCode tag, NeetCode 150, Striver sheets, or Google/Amazon lists).")
 
 
-def review(tracks, today):
-    lines = ["== SUNDAY REVIEW DAY ==", "This week you covered:"]
+def review_sections(tracks, today):
+    week = [i for i, d in enumerate(CAL) if today - timedelta(days=7) <= d < today]
+    secs = []
     for t in ORDER:
-        week = [i for i, d in enumerate(CAL) if today - timedelta(days=7) <= d < today]
         topics = list(dict.fromkeys(tracks[t][i]["topic"] for i in week if i < len(tracks[t])))
         if topics:
-            lines.append(f"- {TITLES[t]}: " + "; ".join(topics))
-    lines += ["", "Do today (about 3 hours):",
-              "1. Redo this week's 3 hardest problems from scratch, no notes.",
-              "2. Go through your flashcards and fix the gaps listed above.",
-              "3. LeetCode weekly contest, then upsolve the one you missed.",
-              "4. Read 1 paper or engineering blog post and write a 5-line summary.",
-              "5. Commit and push notes and code."]
-    return "\n".join(lines)
+            secs.append(sec(t, module="Sunday review", bullets_title="This week you covered", bullets=topics))
+    secs.append(sec("DSA", label="TODAY'S CHECKLIST", module="about 3 hours", bullets_title="Do these", bullets=[
+        "Redo this week's 3 hardest problems from scratch, no notes.",
+        "Go through your flashcards and fix the gaps listed above.",
+        "LeetCode contest this weekend, then upsolve the one you missed.",
+        "Read 1 paper or engineering blog post and write a 5-line summary.",
+        "Commit and push your notes and code."]))
+    return secs
 
 
-def send_email(subject, body):
+def render_text(head, secs, footer):
+    out = [head, "=" * len(head), ""]
+    for x in secs:
+        out += [f"##### {x['label']} #####" + (f"  ({x['module']})" if x["module"] else "")]
+        if x["topic"]:
+            out.append(f"TOPIC TO LEARN: {x['topic']}")
+        if x["resources"]:
+            out.append(f"RESOURCES: {x['resources']}")
+        if x["items"] or x["links"]:
+            out.append(x["items_title"].upper() + ":")
+            out += [f"  {n}. {t}" for n, t in enumerate(x["items"], 1)]
+            out += [f"  {n}. LC {p}  {lc_url(p)}" for n, p in enumerate(x["links"], 1)]
+        if x["bullets"]:
+            out.append(x["bullets_title"].upper() + ":")
+            out += [f"  - {b}" for b in x["bullets"]]
+        if x["tip"]:
+            out.append(f"{x['tip_title'].upper()}: {x['tip']}")
+        out.append("")
+    out.append(footer)
+    return "\n".join(out)
+
+
+def linkify(text):
+    t = H.escape(text)
+    return re.sub(r"\b([a-z0-9-]+\.(?:com|io|org|ai))\b",
+                  r'<a href="https://\1" style="color:#2563eb">\1</a>', t)
+
+
+def render_html(head, secs, footer, repo):
+    def lab(txt, c):
+        return (f'<div style="font:700 11px Arial,sans-serif;letter-spacing:.08em;color:{c};'
+                f'text-transform:uppercase;margin:12px 0 4px">{H.escape(txt)}</div>')
+
+    cards = []
+    for x in secs:
+        c = COLORS[x["track"]]
+        p = [f'<div style="font:800 24px Arial,sans-serif;color:{c};letter-spacing:.03em;'
+             f'border-bottom:3px solid {c};padding-bottom:6px">{H.escape(x["label"])}</div>']
+        if x["module"]:
+            p.append(f'<div style="font:12px Arial,sans-serif;color:#64748b;margin:6px 0 0">{H.escape(x["module"])}</div>')
+        if x["topic"]:
+            p.append(lab("Topic to learn", c))
+            p.append(f'<div style="font:600 17px/1.4 Arial,sans-serif;color:#0f172a">{H.escape(x["topic"])}</div>')
+        if x["resources"]:
+            p.append(lab("Resources", c))
+            p.append(f'<div style="font:13px/1.5 Arial,sans-serif;color:#475569">{linkify(x["resources"])}</div>')
+        if x["items"]:
+            li = "".join(f'<li style="margin:6px 0">{H.escape(t)}</li>' for t in x["items"])
+            p.append(lab(x["items_title"], c))
+            p.append(f'<ol style="margin:0;padding-left:22px;font:14px/1.5 Arial,sans-serif;color:#1e293b">{li}</ol>')
+        if x["links"]:
+            li = "".join(f'<li style="margin:6px 0"><a href="{lc_url(q)}" style="color:#2563eb;'
+                         f'text-decoration:none">LC {H.escape(q)}</a></li>' for q in x["links"])
+            p.append(lab(x["items_title"], c))
+            p.append(f'<ol style="margin:0;padding-left:22px;font:14px/1.5 Arial,sans-serif">{li}</ol>')
+        if x["bullets"]:
+            li = "".join(f'<li style="margin:5px 0">{H.escape(b)}</li>' for b in x["bullets"])
+            p.append(lab(x["bullets_title"], c))
+            p.append(f'<ul style="margin:0;padding-left:20px;font:14px/1.5 Arial,sans-serif;color:#1e293b">{li}</ul>')
+        if x["tip"]:
+            p.append(lab(x["tip_title"], c))
+            p.append(f'<div style="font:14px/1.5 Arial,sans-serif;color:#334155">{H.escape(x["tip"])}</div>')
+        cards.append(f'<div style="background:#f8fafc;border-radius:8px;padding:16px 18px;margin:0 0 18px;'
+                     f'border:1px solid #e2e8f0">{"".join(p)}</div>')
+    link = (f' &middot; <a href="https://github.com/{repo}/blob/main/SYLLABUS.md" '
+            f'style="color:#2563eb">Full syllabus</a>') if repo else ""
+    return (f'<div style="max-width:640px;margin:0 auto;padding:8px;background:#ffffff">'
+            f'<div style="background:#0f172a;color:#ffffff;border-radius:8px;padding:16px 18px;margin:0 0 18px;'
+            f'font:700 20px Arial,sans-serif">{H.escape(head)}</div>{"".join(cards)}'
+            f'<div style="font:12px Arial,sans-serif;color:#64748b;padding:4px 2px">'
+            f'{H.escape(footer)}{link}</div></div>')
+
+
+def send_email(subject, text, html_body):
     user, pwd = os.environ.get("SMTP_USER"), os.environ.get("SMTP_PASS")
     if not (user and pwd):
         return False
     msg = EmailMessage()
     msg["Subject"], msg["From"], msg["To"] = subject, user, os.environ.get("MAIL_TO") or user
-    msg.set_content(body)
+    msg.set_content(text)
+    msg.add_alternative(html_body, subtype="html")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
         s.login(user, pwd)
         s.send_message(msg)
@@ -164,7 +252,7 @@ def write_syllabus(tracks, total, end):
                         f"Resources: {e['resources']}", ""]
             if e["part"] == 0:
                 extra = f" ({e['span']} days)" if e["span"] > 1 else ""
-                probs = (" | " + "; ".join(e["problems"])) if e["problems"] else ""
+                probs = (" | " + "; ".join(e["problems"])) if (t == "DSA" and e["problems"]) else ""
                 out.append(f"- {CAL[i]:%d %b}: {e['topic']}{extra}{probs}")
     (HERE / "SYLLABUS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote SYLLABUS.md ({total} study days, ends {end:%a %d %b %Y})")
@@ -174,6 +262,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
     ap.add_argument("--syllabus", action="store_true")
+    ap.add_argument("--html", help="also save the email as an HTML file to preview in a browser")
     a = ap.parse_args()
 
     tracks = load()
@@ -191,24 +280,37 @@ def main():
     idx = bisect_left(CAL, today)  # study days completed before today
     left = max(0, total - idx - (0 if is_off(today) else 1))
     if is_off(today) and today.weekday() != 6:
-        body = "Break day. No tasks; the plan resumes on the next study day and the end date has moved."
         head = "Break day"
+        secs = [sec("DSA", label="BREAK", topic="Rest day", tip_title="Note",
+                    tip="No tasks today. The plan resumes on the next study day and the end date has moved.")]
     elif is_off(today):
-        body, head = review(tracks, today), f"Week {(today - WEEK1).days // 7 + 1} review"
+        head, secs = f"Week {(today - WEEK1).days // 7 + 1} review", review_sections(tracks, today)
     else:
-        parts = []
+        secs = []
         for t in ORDER:
             if idx < len(tracks[t]):
-                parts.append(block(t, tracks[t][idx]))
+                secs.append(section(t, tracks[t][idx]))
             elif t == "DSA":
-                parts.append(dsa_revision(tracks, idx))
+                secs.append(dsa_revision(tracks, idx))
             else:
-                parts.append(f"== {TITLES[t]} ==\n{TAIL[t]}")
-        body, head = "\n\n".join(parts), f"Day {idx + 1}/{total}"
-    footer = f"\n\n-- {today:%A %d %b %Y} | course ends {end:%d %b %Y} | {left} study days left"
+                if t in ("PYTHON", "SQL"):
+                    base = tracks[t]
+                    e = base[(idx - len(base)) % len(base)]
+                    secs.append(sec(t, module="Revision phase", topic="Revise: " + e["topic"],
+                                    items_title="Redo from memory, no old code", items=e["problems"][:2],
+                                    tip_title="Then", tip=REVTIP[t]))
+                else:
+                    secs.append(sec(t, module="Track complete", tip_title="Use this slot", tip=TAIL[t]))
+        head = f"Day {idx + 1} of {total}"
+    footer = f"{today:%A %d %b %Y} | course ends {end:%d %b %Y} | {left} study days left"
     subject = f"{head} | {today:%a %d %b}"
-    print(subject + "\n\n" + body + footer)
-    if send_email(subject, body + footer):
+    text = render_text(head, secs, footer)
+    page = render_html(head, secs, footer, os.environ.get("GITHUB_REPOSITORY", ""))
+    print(text)
+    if a.html:
+        Path(a.html).write_text(f"<html><body style='background:#e2e8f0'>{page}</body></html>", encoding="utf-8")
+        print(f"\n[saved HTML preview to {a.html}]")
+    if send_email(subject, text, page):
         print("\n[email sent]")
 
 
