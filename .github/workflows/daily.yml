@@ -2,7 +2,7 @@
 name: daily-learning-plan
 on:
   schedule:
-    - cron: "30 0 * * *"   # 00:30 UTC = 06:00 IST, every day
+    - cron: "17 0 * * *"   # 00:30 UTC = 06:00 IST, every day
   workflow_dispatch: {}     # lets you trigger a test run manually
 jobs:
   send:
