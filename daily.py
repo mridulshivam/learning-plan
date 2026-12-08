@@ -14,6 +14,7 @@ from bisect import bisect_left
 from datetime import date, datetime, timedelta
 from email.message import EmailMessage
 from pathlib import Path
+from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 
 START = date(2026, 12, 6)  # Day 1: Sunday 6 Dec 2026 (one-off study Sunday)
@@ -74,6 +75,7 @@ CAL = build_calendar()
 def load():
     tracks = {t: [] for t in ORDER}
     mod = None
+    cnt = {}
     text = (HERE / "curriculum.txt").read_text(encoding="utf-8")
     for raw in text.splitlines():
         line = raw.strip()
@@ -90,9 +92,50 @@ def load():
         topic, _, probs = line.partition(" :: ")
         problems = [p.strip() for p in probs.split(";") if p.strip()]
         for part in range(span):
+            cnt[mod[:2]] = cnt.get(mod[:2], 0) + 1
             tracks[mod[0]].append(dict(module=mod[1], resources=mod[2], topic=topic.strip(),
-                                       problems=problems, part=part, span=span))
+                                       problems=problems, part=part, span=span, mday=cnt[mod[:2]]))
+    for t, v in tracks.items():
+        for e in v:
+            e["mlen"] = cnt[(t, e["module"])]
     return tracks
+
+
+def load_courses():
+    c = {}
+    p = HERE / "courses.txt"
+    if p.exists():
+        for raw in p.read_text(encoding="utf-8").splitlines():
+            line = raw.strip()
+            if not line or line.startswith(";"):
+                continue
+            tr, mod, frm, title, query, note = [x.strip() for x in line.split("|", 5)]
+            c.setdefault((tr, mod), []).append((int(frm), dict(title=title, query=query, note=note)))
+    for v in c.values():
+        v.sort(key=lambda z: z[0])
+    return c
+
+
+COURSES = load_courses()
+
+
+def course_for(track, module, mday):
+    segs = COURSES.get((track, module))
+    if not segs:
+        return None
+    cur = segs[0][1]
+    for frm, d in segs:
+        if frm <= mday:
+            cur = d
+    return cur
+
+
+def yt(q):
+    return "https://www.youtube.com/results?search_query=" + quote_plus(q) + "&sp=EgIQAw%3D%3D"
+
+
+def yt_video(q):
+    return "https://www.youtube.com/results?search_query=" + quote_plus(q)
 
 
 COLORS = {"PYTHON": "#2563eb", "SQL": "#0f766e", "ML": "#7c3aed", "DSA": "#ea580c"}
@@ -105,15 +148,21 @@ def lc_url(problem):
 
 
 def sec(track, label=None, module="", topic="", resources="", items_title="", items=None,
-        links=None, tip_title="", tip="", bullets_title="", bullets=None):
+        links=None, tip_title="", tip="", bullets_title="", bullets=None, course=None, pace="", search=""):
     return dict(track=track, label=label or TITLES[track], module=module, topic=topic,
                 resources=resources, items_title=items_title, items=items or [], links=links or [],
-                tip_title=tip_title, tip=tip, bullets_title=bullets_title, bullets=bullets or [])
+                tip_title=tip_title, tip=tip, bullets_title=bullets_title, bullets=bullets or [],
+                course=course, pace=pace, search=search)
 
 
 def section(track, e):
     tag = f" (part {e['part'] + 1}/{e['span']})" if e["span"] > 1 else ""
-    kw = dict(module=e["module"], topic=e["topic"] + tag, resources=e["resources"])
+    course = course_for(track, e["module"], e["mday"])
+    short = re.split(r"[:(]", e["topic"])[0].strip()
+    ctx = {"PYTHON": "python", "SQL": "postgresql"}.get(track, "")
+    kw = dict(module=e["module"], topic=e["topic"] + tag, resources="" if course else e["resources"],
+              course=course, pace=f"Module day {e['mday']} of {e['mlen']}",
+              search=f"{short} {ctx} tutorial".replace("  ", " "))
     if track == "ML":
         tip = ML_PARTS[e["part"]] if e["span"] == 2 else \
             "Single-day topic: learn and build in one sitting; push code and notes to GitHub."
@@ -156,7 +205,10 @@ def render_text(head, secs, footer):
         out += [f"##### {x['label']} #####" + (f"  ({x['module']})" if x["module"] else "")]
         if x["topic"]:
             out.append(f"TOPIC TO LEARN: {x['topic']}")
-        if x["resources"]:
+        if x["course"]:
+            out.append(f"WATCH: {x['course']['title']}  {yt(x['course']['query'])}")
+            out.append(f"  {x['course']['note']}  ({x['pace']})")
+        elif x["resources"]:
             out.append(f"RESOURCES: {x['resources']}")
         if x["items"] or x["links"]:
             out.append(x["items_title"].upper() + ":")
@@ -193,7 +245,16 @@ def render_html(head, secs, footer, repo):
         if x["topic"]:
             p.append(lab("Topic to learn", c))
             p.append(f'<div style="font:600 17px/1.4 Arial,sans-serif;color:#0f172a">{H.escape(x["topic"])}</div>')
-        if x["resources"]:
+        if x["course"]:
+            cs = x["course"]
+            p.append(lab("Watch this (one course, stay on it)", c))
+            p.append(f'<div style="font:600 15px/1.4 Arial,sans-serif"><a href="{H.escape(yt(cs["query"]))}" '
+                     f'style="color:{c}">&#9654; {H.escape(cs["title"])}</a></div>')
+            p.append(f'<div style="font:13px/1.5 Arial,sans-serif;color:#475569;margin-top:4px">{H.escape(cs["note"])}</div>')
+            p.append(f'<div style="font:12px Arial,sans-serif;color:#64748b;margin-top:4px">{H.escape(x["pace"])}'
+                     f' &middot; <a href="{H.escape(yt_video(x["search"]))}" style="color:#64748b">'
+                     f'topic not in the course? search YouTube</a></div>')
+        elif x["resources"]:
             p.append(lab("Resources", c))
             p.append(f'<div style="font:13px/1.5 Arial,sans-serif;color:#475569">{linkify(x["resources"])}</div>')
         if x["items"]:
@@ -248,8 +309,10 @@ def write_syllabus(tracks, total, end):
             if e["module"] != cur:
                 cur = e["module"]
                 last = max(j for j, x in enumerate(tracks[t]) if x["module"] == cur)
-                out += ["", f"### {cur}: {CAL[i]:%d %b %Y} to {CAL[last]:%d %b %Y}",
-                        f"Resources: {e['resources']}", ""]
+                out += ["", f"### {cur}: {CAL[i]:%d %b %Y} to {CAL[last]:%d %b %Y}"]
+                for frm, cs in COURSES.get((t, cur), []):
+                    out.append(f"Watch from {CAL[i + frm - 1]:%d %b}: [{cs['title']}]({yt(cs['query'])})")
+                out += [f"Extra reading (optional): {e['resources']}", ""]
             if e["part"] == 0:
                 extra = f" ({e['span']} days)" if e["span"] > 1 else ""
                 probs = (" | " + "; ".join(e["problems"])) if (t == "DSA" and e["problems"]) else ""

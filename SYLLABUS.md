@@ -6,7 +6,8 @@ Start Sun 06 Dec 2026, end Sat 06 Nov 2027, 289 study days (Mon-Sat; Sundays are
 ## PYTHON
 
 ### Setup and Python refresher: 06 Dec 2026 to 10 Dec 2026
-Resources: Python official tutorial; Python Crash Course (Matthes), selected chapters; VS Code Python docs; Real Python
+Watch from 06 Dec: [CS50P: Introduction to Programming with Python (Harvard, David Malan)](https://www.youtube.com/results?search_query=CS50P+Harvard+Introduction+to+Programming+with+Python&sp=EgIQAw%3D%3D)
+Extra reading (optional): Python official tutorial; Python Crash Course (Matthes), selected chapters; VS Code Python docs; Real Python
 
 - 06 Dec: Set up your workspace: Python 3.12, VS Code, venv, pip, Jupyter
 - 07 Dec: Lists, tuples, dicts and sets: operations and when to use each
@@ -15,7 +16,8 @@ Resources: Python official tutorial; Python Crash Course (Matthes), selected cha
 - 10 Dec: Files, exceptions and modules
 
 ### NumPy: 11 Dec 2026 to 26 Dec 2026
-Resources: NumPy user guide (Absolute Beginners section first); "From Python to NumPy" (Rougier, free); numpy-100 exercises (GitHub)
+Watch from 11 Dec: [Complete Python NumPy Tutorial (Keith Galli, freeCodeCamp)](https://www.youtube.com/results?search_query=Keith+Galli+Complete+Python+NumPy+Tutorial+freeCodeCamp&sp=EgIQAw%3D%3D)
+Extra reading (optional): NumPy user guide (Absolute Beginners section first); "From Python to NumPy" (Rougier, free); numpy-100 exercises (GitHub)
 
 - 11 Dec: Why NumPy: lists vs arrays, creating arrays
 - 12 Dec: Shape and reshape: 1D, 2D, 3D arrays
@@ -33,7 +35,8 @@ Resources: NumPy user guide (Absolute Beginners section first); "From Python to 
 - 26 Dec: Performance: loops vs vectorization, memmap; build k-means in pure NumPy
 
 ### Pandas and visualization: 28 Dec 2026 to 11 Jan 2027
-Resources: Python for Data Analysis 3e (McKinney); Effective Pandas (Matt Harrison); pandas user guide; Matplotlib docs; Fundamentals of Data Visualization (Wilke, free)
+Watch from 28 Dec: [Python Pandas Tutorial series (Corey Schafer)](https://www.youtube.com/results?search_query=Corey+Schafer+Python+Pandas+Tutorial&sp=EgIQAw%3D%3D)
+Extra reading (optional): Python for Data Analysis 3e (McKinney); Effective Pandas (Matt Harrison); pandas user guide; Matplotlib docs; Fundamentals of Data Visualization (Wilke, free)
 
 - 28 Dec: First steps with pandas: read a CSV, head, info, describe, select columns, simple filters
 - 29 Dec: Series/DataFrame and the Index model
@@ -50,7 +53,8 @@ Resources: Python for Data Analysis 3e (McKinney); Effective Pandas (Matt Harris
 - 11 Jan: Build: clean and explore a messy real dataset in one notebook
 
 ### Standard library and scripting: 12 Jan 2027 to 25 Jan 2027
-Resources: Python docs: Library Reference; Python Module of the Week (PyMOTW); Automate the Boring Stuff (selected chapters)
+Watch from 12 Jan: [Python Tutorials (Corey Schafer)](https://www.youtube.com/results?search_query=Corey+Schafer+Python+Tutorial+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): Python docs: Library Reference; Python Module of the Week (PyMOTW); Automate the Boring Stuff (selected chapters)
 
 - 12 Jan: pathlib, os, shutil, tempfile
 - 13 Jan: collections: deque, Counter, defaultdict, ChainMap, namedtuple
@@ -66,7 +70,8 @@ Resources: Python docs: Library Reference; Python Module of the Week (PyMOTW); A
 - 25 Jan: unittest.mock and pytest fundamentals
 
 ### Advanced Python: 26 Jan 2027 to 12 Feb 2027
-Resources: Fluent Python 2e (Ramalho); Effective Python (Slatkin); Python Cookbook 3e (Beazley, Jones); Real Python
+Watch from 26 Jan: [Intermediate Python Programming Course (Patrick Loeber, freeCodeCamp)](https://www.youtube.com/results?search_query=Patrick+Loeber+Intermediate+Python+Programming+Course+freeCodeCamp&sp=EgIQAw%3D%3D)
+Extra reading (optional): Fluent Python 2e (Ramalho); Effective Python (Slatkin); Python Cookbook 3e (Beazley, Jones); Real Python
 
 - 26 Jan: Data model: dunder methods and object protocols
 - 27 Jan: Iterators, generators, yield from
@@ -86,7 +91,8 @@ Resources: Fluent Python 2e (Ramalho); Effective Python (Slatkin); Python Cookbo
 - 12 Feb: Native speed: Numba, Cython, ctypes, pybind11 with your C++
 
 ### Engineering practices: 13 Feb 2027 to 22 Feb 2027
-Resources: Architecture Patterns with Python (cosmicpython.com, free); Python Packaging User Guide; FastAPI docs; Real Python
+Watch from 13 Feb: [Python API Development, Comprehensive Course (Sanjeev Thiyagarajan, freeCodeCamp)](https://www.youtube.com/results?search_query=Sanjeev+Thiyagarajan+Python+API+Development+Comprehensive+Course+freeCodeCamp&sp=EgIQAw%3D%3D)
+Extra reading (optional): Architecture Patterns with Python (cosmicpython.com, free); Python Packaging User Guide; FastAPI docs; Real Python
 
 - 13 Feb: Environments and packaging: venv/uv, pyproject.toml, publishing
 - 15 Feb: pytest deep dive: fixtures, parametrization, coverage
@@ -100,7 +106,8 @@ Resources: Architecture Patterns with Python (cosmicpython.com, free); Python Pa
 ## POSTGRESQL
 
 ### Core SQL, fast track: 06 Dec 2026 to 18 Dec 2026
-Resources: pgexercises.com; SQLBolt (interactive lessons); Practical SQL 2e (DeBarros); PostgreSQL tutorial docs
+Watch from 06 Dec: [Learn PostgreSQL Tutorial: Full Course for Beginners (freeCodeCamp)](https://www.youtube.com/results?search_query=Learn+PostgreSQL+Tutorial+Full+Course+for+Beginners+freeCodeCamp&sp=EgIQAw%3D%3D)
+Extra reading (optional): pgexercises.com; SQLBolt (interactive lessons); Practical SQL 2e (DeBarros); PostgreSQL tutorial docs
 
 - 06 Dec: What a database is: tables, rows, columns, keys; install PostgreSQL and make your first table
 - 07 Dec: SELECT basics: columns, aliases, DISTINCT, ORDER BY, LIMIT
@@ -116,7 +123,8 @@ Resources: pgexercises.com; SQLBolt (interactive lessons); Practical SQL 2e (DeB
 - 18 Dec: psql mastery and PostgreSQL in Docker; catalogs (\d, information_schema)
 
 ### Intermediate and advanced SQL: 19 Dec 2026 to 31 Dec 2026
-Resources: The Art of PostgreSQL (Fontaine); Modern SQL (modern-sql.com); PostgreSQL docs: SQL Language
+Watch from 19 Dec: [Advanced PostgreSQL / SQL: window functions, CTEs, JSONB (pick one playlist and finish it)](https://www.youtube.com/results?search_query=PostgreSQL+advanced+SQL+window+functions+CTE+JSONB+full+course&sp=EgIQAw%3D%3D)
+Extra reading (optional): The Art of PostgreSQL (Fontaine); Modern SQL (modern-sql.com); PostgreSQL docs: SQL Language
 
 - 19 Dec: CTEs and recursive CTEs (trees and graphs in SQL)
 - 21 Dec: Window functions I: ranking and partitions
@@ -131,7 +139,8 @@ Resources: The Art of PostgreSQL (Fontaine); Modern SQL (modern-sql.com); Postgr
 - 31 Dec: Build: analytics schema with 15 business queries on a real dataset
 
 ### Schema design and transactions: 01 Jan 2027 to 09 Jan 2027
-Resources: Designing Data-Intensive Applications (Kleppmann) ch. 2-3, 7; PostgreSQL docs: Concurrency Control; Database System Concepts (normalization chapters)
+Watch from 01 Jan: [CMU Intro to Database Systems (Andy Pavlo)](https://www.youtube.com/results?search_query=CMU+15-445+Intro+to+Database+Systems+Andy+Pavlo&sp=EgIQAw%3D%3D)
+Extra reading (optional): Designing Data-Intensive Applications (Kleppmann) ch. 2-3, 7; PostgreSQL docs: Concurrency Control; Database System Concepts (normalization chapters)
 
 - 01 Jan: Normalization 1NF to BCNF and deliberate denormalization
 - 02 Jan: Modeling: ER to schema, many-to-many, soft deletes, temporal data
@@ -143,7 +152,8 @@ Resources: Designing Data-Intensive Applications (Kleppmann) ch. 2-3, 7; Postgre
 - 09 Jan: Partitioning: range, list, hash
 
 ### Indexing and performance: 11 Jan 2027 to 19 Jan 2027
-Resources: Use The Index, Luke (free); PostgreSQL 14 Internals (Rogov, free PDF); PostgreSQL docs: Performance Tips; pganalyze blog
+Watch from 11 Jan: [CMU Intro to Database Systems (Andy Pavlo)](https://www.youtube.com/results?search_query=CMU+15-445+Intro+to+Database+Systems+Andy+Pavlo&sp=EgIQAw%3D%3D)
+Extra reading (optional): Use The Index, Luke (free); PostgreSQL 14 Internals (Rogov, free PDF); PostgreSQL docs: Performance Tips; pganalyze blog
 
 - 11 Jan: B-tree internals; composite, partial, covering indexes
 - 12 Jan: Reading EXPLAIN (ANALYZE, BUFFERS) plans
@@ -155,7 +165,8 @@ Resources: Use The Index, Luke (free); PostgreSQL 14 Internals (Rogov, free PDF)
 - 19 Jan: Build: optimize 5 slow queries on a 10M-row table from seconds to milliseconds
 
 ### Operations and ML integration: 20 Jan 2027 to 28 Jan 2027
-Resources: PostgreSQL docs: Server Administration; pgvector README; Crunchy Data and pganalyze tutorials
+Watch from 20 Jan: [PostgreSQL videos (Hussein Nasser)](https://www.youtube.com/results?search_query=Hussein+Nasser+PostgreSQL&sp=EgIQAw%3D%3D)
+Extra reading (optional): PostgreSQL docs: Server Administration; pgvector README; Crunchy Data and pganalyze tutorials
 
 - 20 Jan: Roles, privileges, row-level security
 - 21 Jan: Backup and restore: pg_dump, pg_basebackup, PITR with WAL archiving
@@ -167,7 +178,8 @@ Resources: PostgreSQL docs: Server Administration; pgvector README; Crunchy Data
 - 28 Jan: Capstone: semantic search service on Postgres + pgvector
 
 ### Analytics engineering: 29 Jan 2027 to 04 Feb 2027
-Resources: Designing Data-Intensive Applications ch. 3, 10; The Data Warehouse Toolkit (Kimball); DuckDB and dbt docs
+Watch from 29 Jan: [Data Engineering Zoomcamp (DataTalks.Club)](https://www.youtube.com/results?search_query=DataTalks.Club+Data+Engineering+Zoomcamp&sp=EgIQAw%3D%3D)
+Extra reading (optional): Designing Data-Intensive Applications ch. 3, 10; The Data Warehouse Toolkit (Kimball); DuckDB and dbt docs
 
 - 29 Jan: OLTP vs OLAP, columnar storage, star and snowflake schemas
 - 30 Jan: DuckDB and Parquet for local analytics
@@ -179,7 +191,13 @@ Resources: Designing Data-Intensive Applications ch. 3, 10; The Data Warehouse T
 ## AI / ML
 
 ### Phase 1: Math for ML: 06 Dec 2026 to 12 Feb 2027
-Resources: Mathematics for Machine Learning (Deisenroth, free PDF); MIT 18.06 (Strang); 3Blue1Brown Essence of Linear Algebra and Calculus; Harvard Stat 110 (Blitzstein); Khan Academy and StatQuest for any gap
+Watch from 06 Dec: [Machine Learning for Everybody (Kylie Ying, freeCodeCamp)](https://www.youtube.com/results?search_query=Machine+Learning+for+Everybody+Kylie+Ying+freeCodeCamp&sp=EgIQAw%3D%3D)
+Watch from 08 Dec: [Essence of Linear Algebra (3Blue1Brown)](https://www.youtube.com/results?search_query=3Blue1Brown+Essence+of+Linear+Algebra&sp=EgIQAw%3D%3D)
+Watch from 16 Dec: [MIT 18.06 Linear Algebra (Gilbert Strang)](https://www.youtube.com/results?search_query=MIT+18.06+Linear+Algebra+Gilbert+Strang&sp=EgIQAw%3D%3D)
+Watch from 28 Dec: [Essence of Calculus (3Blue1Brown)](https://www.youtube.com/results?search_query=3Blue1Brown+Essence+of+Calculus&sp=EgIQAw%3D%3D)
+Watch from 06 Jan: [Statistics Fundamentals (StatQuest, Josh Starmer)](https://www.youtube.com/results?search_query=StatQuest+Statistics+Fundamentals&sp=EgIQAw%3D%3D)
+Watch from 03 Feb: [Convex Optimization EE364A (Stephen Boyd, Stanford)](https://www.youtube.com/results?search_query=Stanford+EE364A+Convex+Optimization+Stephen+Boyd&sp=EgIQAw%3D%3D)
+Extra reading (optional): Mathematics for Machine Learning (Deisenroth, free PDF); MIT 18.06 (Strang); 3Blue1Brown Essence of Linear Algebra and Calculus; Harvard Stat 110 (Blitzstein); Khan Academy and StatQuest for any gap
 
 - 06 Dec: Data as numbers: features, labels and a train/test split on a tiny dataset
 - 07 Dec: Your first model: fit and predict with scikit-learn (LinearRegression, k-NN) on a toy dataset
@@ -215,7 +233,8 @@ Resources: Mathematics for Machine Learning (Deisenroth, free PDF); MIT 18.06 (S
 - 12 Feb: Linear regression three ways: normal equation, GD, SGD
 
 ### Phase 2: Classical machine learning: 13 Feb 2027 to 04 May 2027
-Resources: ISLP (An Introduction to Statistical Learning with Python, free); Hands-On ML 3e (Géron); Stanford CS229 notes; Probabilistic Machine Learning: An Introduction (Murphy, free); scikit-learn user guide
+Watch from 13 Feb: [Machine Learning playlist (StatQuest, Josh Starmer)](https://www.youtube.com/results?search_query=StatQuest+Machine+Learning+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): ISLP (An Introduction to Statistical Learning with Python, free); Hands-On ML 3e (Géron); Stanford CS229 notes; Probabilistic Machine Learning: An Introduction (Murphy, free); scikit-learn user guide
 
 - 13 Feb: ML workflow: splits, leakage, sklearn pipelines (2 days)
 - 16 Feb: Linear regression in depth: assumptions, diagnostics, statsmodels (2 days)
@@ -255,7 +274,11 @@ Resources: ISLP (An Introduction to Statistical Learning with Python, free); Han
 - 04 May: Project 3/3: ensembling, error analysis, GitHub write-up
 
 ### Phase 3: Deep learning: 05 May 2027 to 07 Jul 2027
-Resources: Karpathy Neural Networks: Zero to Hero; d2l.ai; Understanding Deep Learning (Prince, free); Stanford CS231n; PyTorch tutorials; Deep Learning (Goodfellow et al.), selected chapters
+Watch from 05 May: [Neural Networks: Zero to Hero (Andrej Karpathy)](https://www.youtube.com/results?search_query=Andrej+Karpathy+Neural+Networks+Zero+to+Hero&sp=EgIQAw%3D%3D)
+Watch from 28 May: [CS231n Convolutional Neural Networks for Visual Recognition (Stanford)](https://www.youtube.com/results?search_query=Stanford+CS231n+Convolutional+Neural+Networks+for+Visual+Recognition&sp=EgIQAw%3D%3D)
+Watch from 07 Jun: [Neural Networks: Zero to Hero (Andrej Karpathy), "Let's build GPT"](https://www.youtube.com/results?search_query=Andrej+Karpathy+Let%27s+build+GPT+from+scratch&sp=EgIQAw%3D%3D)
+Watch from 19 Jun: [MIT 6.S191 Introduction to Deep Learning](https://www.youtube.com/results?search_query=MIT+6.S191+Introduction+to+Deep+Learning&sp=EgIQAw%3D%3D)
+Extra reading (optional): Karpathy Neural Networks: Zero to Hero; d2l.ai; Understanding Deep Learning (Prince, free); Stanford CS231n; PyTorch tutorials; Deep Learning (Goodfellow et al.), selected chapters
 
 - 05 May: One neuron by hand: weights, bias, activation on a tiny dataset
 - 06 May: Perceptron, MLP, universal approximation, forward pass in NumPy (2 days)
@@ -290,7 +313,11 @@ Resources: Karpathy Neural Networks: Zero to Hero; d2l.ai; Understanding Deep Le
 - 06 Jul: Self-supervised and contrastive learning: SimCLR, MoCo (2 days)
 
 ### Phase 4: NLP and LLMs: 08 Jul 2027 to 03 Sep 2027
-Resources: Stanford CS224N; Stanford CS336 (LLMs from scratch); Build a Large Language Model From Scratch (Raschka); Hugging Face LLM course; Speech and Language Processing (Jurafsky, Martin); NLP with Transformers (Tunstall et al.)
+Watch from 08 Jul: [CS224N NLP with Deep Learning (Stanford)](https://www.youtube.com/results?search_query=Stanford+CS224N+NLP+with+Deep+Learning&sp=EgIQAw%3D%3D)
+Watch from 21 Jul: [CS336 Language Modeling from Scratch (Stanford)](https://www.youtube.com/results?search_query=Stanford+CS336+Language+Modeling+from+Scratch&sp=EgIQAw%3D%3D)
+Watch from 02 Aug: [Deep Dive into LLMs like ChatGPT (Andrej Karpathy)](https://www.youtube.com/results?search_query=Andrej+Karpathy+Deep+Dive+into+LLMs+like+ChatGPT&sp=EgIQAw%3D%3D)
+Watch from 11 Aug: [RAG From Scratch (LangChain, Lance Martin)](https://www.youtube.com/results?search_query=RAG+From+Scratch+LangChain+Lance+Martin&sp=EgIQAw%3D%3D)
+Extra reading (optional): Stanford CS224N; Stanford CS336 (LLMs from scratch); Build a Large Language Model From Scratch (Raschka); Hugging Face LLM course; Speech and Language Processing (Jurafsky, Martin); NLP with Transformers (Tunstall et al.)
 
 - 08 Jul: Text as data: strings, bag-of-words and a first text classifier
 - 09 Jul: Tokenization: BPE, WordPiece, SentencePiece (write a BPE tokenizer) (2 days)
@@ -323,7 +350,10 @@ Resources: Stanford CS224N; Stanford CS336 (LLMs from scratch); Build a Large La
 - 03 Sep: Project 2/2: evaluation and write-up
 
 ### Phase 5: Vision, RL and specialization: 04 Sep 2027 to 28 Sep 2027
-Resources: Stanford CS231n; Computer Vision: Algorithms and Applications (Szeliski, free); Sutton and Barto (free); OpenAI Spinning Up; Hugging Face Deep RL course
+Watch from 04 Sep: [CS231n (Stanford)](https://www.youtube.com/results?search_query=Stanford+CS231n+Convolutional+Neural+Networks+for+Visual+Recognition&sp=EgIQAw%3D%3D)
+Watch from 14 Sep: [Reinforcement Learning Lectures (David Silver, DeepMind)](https://www.youtube.com/results?search_query=David+Silver+Reinforcement+Learning+course&sp=EgIQAw%3D%3D)
+Watch from 24 Sep: [Search for today's topic (no single course)](https://www.youtube.com/results?search_query=Uncertainty+in+deep+learning+conformal+prediction+responsible+AI&sp=EgIQAw%3D%3D)
+Extra reading (optional): Stanford CS231n; Computer Vision: Algorithms and Applications (Szeliski, free); Sutton and Barto (free); OpenAI Spinning Up; Hugging Face Deep RL course
 
 - 04 Sep: Classical CV with OpenCV: filters, features, geometry (2 days)
 - 07 Sep: Object detection: R-CNN family, YOLO, mAP (2 days)
@@ -339,7 +369,8 @@ Resources: Stanford CS231n; Computer Vision: Algorithms and Applications (Szelis
 - 28 Sep: Pick your specialization and plan an 8-week deep dive
 
 ### Phase 6: MLOps, systems and capstone: 29 Sep 2027 to 06 Nov 2027
-Resources: Designing Machine Learning Systems (Chip Huyen); Made With ML; Full Stack Deep Learning; MLOps Zoomcamp (DataTalks.Club); Google Rules of Machine Learning
+Watch from 29 Sep: [MLOps Zoomcamp (DataTalks.Club)](https://www.youtube.com/results?search_query=DataTalks.Club+MLOps+Zoomcamp&sp=EgIQAw%3D%3D)
+Extra reading (optional): Designing Machine Learning Systems (Chip Huyen); Made With ML; Full Stack Deep Learning; MLOps Zoomcamp (DataTalks.Club); Google Rules of Machine Learning
 
 - 29 Sep: ML system design: requirements, data, features, serving, monitoring (2 days)
 - 01 Oct: Data pipelines, orchestration, data validation (Pandera, Great Expectations) (2 days)
@@ -368,7 +399,8 @@ Resources: Designing Machine Learning Systems (Chip Huyen); Made With ML; Full S
 ## DSA (C++ AND PYTHON)
 
 ### Foundations (Easy first, then Medium): 06 Dec 2026 to 22 Dec 2026
-Resources: NeetCode roadmap (neetcode.io); cp-algorithms.com; CLRS as reference; C++ STL and Python collections docs
+Watch from 06 Dec: [Striver's A2Z DSA Course (take U forward, C++)](https://www.youtube.com/results?search_query=take+U+forward+Striver+A2Z+DSA+Course+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode roadmap (neetcode.io); cp-algorithms.com; CLRS as reference; C++ STL and Python collections docs
 
 - 06 Dec: Warm-up: arrays and strings in C++ and Python (all Easy) | 1480 Running Sum of 1d Array; 217 Contains Duplicate; 242 Valid Anagram
 - 07 Dec: Hash maps and sets (unordered_map vs dict) | 1 Two Sum; 49 Group Anagrams; 128 Longest Consecutive Sequence
@@ -387,14 +419,16 @@ Resources: NeetCode roadmap (neetcode.io); cp-algorithms.com; CLRS as reference;
 - 22 Dec: Recursion and divide and conquer | 344 Reverse String; 50 Pow(x, n); 169 Majority Element
 
 ### Linked lists: 23 Dec 2026 to 25 Dec 2026
-Resources: NeetCode roadmap; CLRS ch. 10
+Watch from 23 Dec: [Striver's A2Z DSA Course: Linked List (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Linked+List+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode roadmap; CLRS ch. 10
 
 - 23 Dec: Reversal and pointer manipulation | 206 Reverse Linked List; 21 Merge Two Sorted Lists; 141 Linked List Cycle
 - 24 Dec: Fast/slow pointers and rearrangement | 143 Reorder List; 19 Remove Nth Node From End of List; 142 Linked List Cycle II
 - 25 Dec: Design with linked lists | 138 Copy List with Random Pointer; 146 LRU Cache; 25 Reverse Nodes in k-Group
 
 ### Trees (new topic: go deep, implement everything in both languages): 26 Dec 2026 to 06 Jan 2027
-Resources: NeetCode roadmap; CLRS ch. 12-13; Striver's tree playlist; cp-algorithms.com
+Watch from 26 Dec: [Striver's Binary Trees series (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Binary+Trees+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode roadmap; CLRS ch. 12-13; Striver's tree playlist; cp-algorithms.com
 
 - 26 Dec: Binary tree structure and DFS traversals, recursive and iterative | 94 Binary Tree Inorder Traversal; 104 Maximum Depth of Binary Tree; 226 Invert Binary Tree
 - 28 Dec: BFS and level-order variants | 102 Binary Tree Level Order Traversal; 199 Binary Tree Right Side View; 103 Binary Tree Zigzag Level Order Traversal
@@ -408,7 +442,8 @@ Resources: NeetCode roadmap; CLRS ch. 12-13; Striver's tree playlist; cp-algorit
 - 06 Jan: Self-balancing trees: AVL rotations (implement AVL in C++) | 1382 Balance a Binary Search Tree; 1305 All Elements in Two Binary Search Trees; 897 Increasing Order Search Tree
 
 ### Tries and heaps: 07 Jan 2027 to 11 Jan 2027
-Resources: NeetCode roadmap; CLRS ch. 6
+Watch from 07 Jan: [Striver's A2Z DSA Course: Heaps and Tries (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Heap+Trie+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode roadmap; CLRS ch. 6
 
 - 07 Jan: Trie | 208 Implement Trie; 211 Design Add and Search Words Data Structure; 212 Word Search II
 - 08 Jan: Heaps and priority queues (heapq vs priority_queue) | 703 Kth Largest Element in a Stream; 1046 Last Stone Weight; 973 K Closest Points to Origin
@@ -416,7 +451,8 @@ Resources: NeetCode roadmap; CLRS ch. 6
 - 11 Jan: Merging and scheduling with heaps | 23 Merge k Sorted Lists; 767 Reorganize String; 502 IPO
 
 ### Backtracking: 12 Jan 2027 to 15 Jan 2027
-Resources: NeetCode roadmap; Striver recursion/backtracking sheet
+Watch from 12 Jan: [Striver's Recursion and Backtracking series (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Recursion+Backtracking+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode roadmap; Striver recursion/backtracking sheet
 
 - 12 Jan: Subsets and combinations | 78 Subsets; 90 Subsets II; 39 Combination Sum
 - 13 Jan: Permutations and pruning | 46 Permutations; 47 Permutations II; 40 Combination Sum II
@@ -424,7 +460,8 @@ Resources: NeetCode roadmap; Striver recursion/backtracking sheet
 - 15 Jan: Constraint satisfaction | 51 N-Queens; 37 Sudoku Solver; 93 Restore IP Addresses
 
 ### Graphs (new topic: go deep, implement everything in both languages): 16 Jan 2027 to 01 Feb 2027
-Resources: NeetCode graph section; CLRS ch. 20-24; cp-algorithms.com; Striver graph series
+Watch from 16 Jan: [Striver's Graph Series (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Graph+Series+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode graph section; CLRS ch. 20-24; cp-algorithms.com; Striver graph series
 
 - 16 Jan: Representations, BFS and DFS in C++ and Python | 1971 Find if Path Exists in Graph; 997 Find the Town Judge; 133 Clone Graph
 - 18 Jan: Grid graphs: flood fill and islands | 200 Number of Islands; 695 Max Area of Island; 463 Island Perimeter
@@ -442,7 +479,8 @@ Resources: NeetCode graph section; CLRS ch. 20-24; cp-algorithms.com; Striver gr
 - 01 Feb: Eulerian paths, bridges, SCC (Tarjan, Kosaraju) | 332 Reconstruct Itinerary; 1192 Critical Connections in a Network
 
 ### Dynamic programming: 02 Feb 2027 to 18 Feb 2027
-Resources: NeetCode DP section; Errichto and Striver DP series; CLRS ch. 14; Atcoder DP contest (practice set)
+Watch from 02 Feb: [Striver's Dynamic Programming series (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Dynamic+Programming+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode DP section; Errichto and Striver DP series; CLRS ch. 14; Atcoder DP contest (practice set)
 
 - 02 Feb: From recursion to memoization to tabulation | 70 Climbing Stairs; 509 Fibonacci Number; 746 Min Cost Climbing Stairs
 - 03 Feb: 1D DP I | 198 House Robber; 213 House Robber II; 91 Decode Ways
@@ -461,7 +499,8 @@ Resources: NeetCode DP section; Errichto and Striver DP series; CLRS ch. 14; Atc
 - 18 Feb: DP optimization and digit DP | 233 Number of Digit One; 1235 Maximum Profit in Job Scheduling; 329 Longest Increasing Path in a Matrix
 
 ### Greedy, intervals, math, bits: 19 Feb 2027 to 25 Feb 2027
-Resources: NeetCode roadmap; cp-algorithms.com
+Watch from 19 Feb: [Striver's A2Z DSA Course: Greedy (take U forward)](https://www.youtube.com/results?search_query=take+U+forward+Striver+Greedy+Algorithms+playlist&sp=EgIQAw%3D%3D)
+Extra reading (optional): NeetCode roadmap; cp-algorithms.com
 
 - 19 Feb: Greedy I | 53 Maximum Subarray; 55 Jump Game; 45 Jump Game II
 - 20 Feb: Greedy II | 134 Gas Station; 763 Partition Labels; 135 Candy
@@ -471,7 +510,8 @@ Resources: NeetCode roadmap; cp-algorithms.com
 - 25 Feb: Matrix and simulation | 48 Rotate Image; 54 Spiral Matrix; 73 Set Matrix Zeroes
 
 ### Advanced structures and design: 26 Feb 2027 to 03 Mar 2027
-Resources: cp-algorithms.com; CLRS ch. 14-15; Competitive Programmer's Handbook (Laaksonen, free)
+Watch from 26 Feb: [Data Structures Easy to Advanced (William Fiset)](https://www.youtube.com/results?search_query=William+Fiset+Data+Structures+Easy+to+Advanced+Course&sp=EgIQAw%3D%3D)
+Extra reading (optional): cp-algorithms.com; CLRS ch. 14-15; Competitive Programmer's Handbook (Laaksonen, free)
 
 - 26 Feb: Segment tree: point update, range query | 307 Range Sum Query - Mutable; 315 Count of Smaller Numbers After Self; 699 Falling Squares
 - 27 Feb: Fenwick tree (BIT) | 493 Reverse Pairs; 1649 Create Sorted Array through Instructions; 327 Count of Range Sum
