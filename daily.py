@@ -249,10 +249,10 @@ def render_html(head, secs, footer, repo):
             cs = x["course"]
             p.append(lab("Watch this (one course, stay on it)", c))
             p.append(f'<div style="font:600 15px/1.4 Arial,sans-serif"><a href="{H.escape(yt(cs["query"]))}" '
-                     f'style="color:{c}">&#9654; {H.escape(cs["title"])}</a></div>')
+                     f'style="color:{c}">▶ {H.escape(cs["title"])}</a></div>')
             p.append(f'<div style="font:13px/1.5 Arial,sans-serif;color:#475569;margin-top:4px">{H.escape(cs["note"])}</div>')
             p.append(f'<div style="font:12px Arial,sans-serif;color:#64748b;margin-top:4px">{H.escape(x["pace"])}'
-                     f' &middot; <a href="{H.escape(yt_video(x["search"]))}" style="color:#64748b">'
+                     f' · <a href="{H.escape(yt_video(x["search"]))}" style="color:#64748b">'
                      f'topic not in the course? search YouTube</a></div>')
         elif x["resources"]:
             p.append(lab("Resources", c))
@@ -275,7 +275,7 @@ def render_html(head, secs, footer, repo):
             p.append(f'<div style="font:14px/1.5 Arial,sans-serif;color:#334155">{H.escape(x["tip"])}</div>')
         cards.append(f'<div style="background:#f8fafc;border-radius:8px;padding:16px 18px;margin:0 0 18px;'
                      f'border:1px solid #e2e8f0">{"".join(p)}</div>')
-    link = (f' &middot; <a href="https://github.com/{repo}/blob/main/SYLLABUS.md" '
+    link = (f' · <a href="https://github.com/{repo}/blob/main/SYLLABUS.md" '
             f'style="color:#2563eb">Full syllabus</a>') if repo else ""
     return (f'<div style="max-width:640px;margin:0 auto;padding:8px;background:#ffffff">'
             f'<div style="background:#0f172a;color:#ffffff;border-radius:8px;padding:16px 18px;margin:0 0 18px;'
@@ -365,8 +365,9 @@ def main():
                 else:
                     secs.append(sec(t, module="Track complete", tip_title="Use this slot", tip=TAIL[t]))
         head = f"Day {idx + 1} of {total}"
-    footer = f"{today:%A %d %b %Y} | course ends {end:%d %b %Y} | {left} study days left"
-    subject = f"{head} | {today:%a %d %b}"
+    now_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    footer = f"{now_ist:%A %d %b %Y} | {left} study days left"
+    subject = f"{head} | {now_ist:%a %d %b}"
     text = render_text(head, secs, footer)
     page = render_html(head, secs, footer, os.environ.get("GITHUB_REPOSITORY", ""))
     print(text)
