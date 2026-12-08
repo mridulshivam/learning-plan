@@ -31,11 +31,15 @@ jobs:
           IN_DATE: ${{ github.event.inputs.date }}
         run: |
           if [ -n "$IN_DAY" ]; then
-            D=$(python -c "import daily,os; print(daily.CAL[int(os.environ['IN_DAY'])-1])")
-            python daily.py --date "$D"
+            D=$(python -c "import daily,os; total=max(len(v) for v in daily.load().values()); day=int(os.environ['IN_DAY']); print(daily.CAL[day-1] if 1 <= day <= total else '')")
+            [ -n "$D" ] && python daily.py --date "$D" || echo "Day $IN_DAY is out of range."
           elif [ -n "$IN_DATE" ]; then
             python daily.py --date "$IN_DATE"
           else
-            D=$(python -c "import daily; day=int(open('current_day.txt').read().strip()); print(daily.CAL[day-1])")
-            python daily.py --date "$D"
+            D=$(python -c "import daily; total=max(len(v) for v in daily.load().values()); day=int(open('current_day.txt').read().strip()); print(daily.CAL[day-1] if 1 <= day <= total else '')")
+            if [ -n "$D" ]; then
+              python daily.py --date "$D"
+            else
+              echo "All study days complete! Skipping email."
+            fi
           fi
