@@ -12,20 +12,37 @@ if current_day > total_days:
     print(f"All {total_days} study days already completed!")
     raise SystemExit(0)
 
+index_path = "NOTES_INDEX.md"
+if not os.path.exists(index_path):
+    with open(index_path, "w", encoding="utf-8") as f:
+        f.write("# Study Notes Index\n\n| Day | Note File | Topics Covered |\n|---|---|---|\n")
+
 unlocked = False
 while current_day <= total_days:
     pattern = re.compile(rf"^day[-_ ]?0*{current_day}\.(md|pdf)$", re.IGNORECASE)
     note_file = None
+    fname_found = None
 
     if os.path.isdir("notes"):
         for fname in os.listdir("notes"):
             if pattern.match(fname):
                 note_file = os.path.join("notes", fname)
+                fname_found = fname
                 break
 
     min_bytes = 1024 if (note_file and note_file.lower().endswith(".pdf")) else 50
     if note_file and os.path.getsize(note_file) > min_bytes:
-        print(f"Found {note_file}. Unlocked Day {current_day + 1}!")
+        idx = current_day - 1
+        topics = [
+            f"**{t}:** {tracks[t][idx]['topic']}"
+            for t in daily.ORDER
+            if idx < len(tracks[t])
+        ]
+        row = f"| Day {current_day} | [{fname_found}](notes/{fname_found}) | {' ; '.join(topics)} |\n"
+        with open(index_path, "a", encoding="utf-8") as f:
+            f.write(row)
+
+        print(f"Found {note_file}. Logged to NOTES_INDEX.md and unlocked Day {current_day + 1}!")
         current_day += 1
         unlocked = True
     else:
