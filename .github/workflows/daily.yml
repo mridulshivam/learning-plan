@@ -1,17 +1,19 @@
 name: daily-learning-plan
+
 on:
   schedule:
-    - cron: "30 0 * * *"   
-  workflow_dispatch:         
+    - cron: "17 0 * * *"
+  workflow_dispatch:
     inputs:
       day:
-        description: "Day number, e.g. 1 or 2 (leave empty for today)"
+        description: "Day number, e.g. 1 or 2 (leave empty for current_day.txt)"
         required: false
         default: ""
       date:
-        description: "OR a date, e.g. 2026-12-07 (leave empty for today)"
+        description: "OR a date, e.g. 2026-12-07 (leave empty for current_day.txt)"
         required: false
         default: ""
+
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -34,5 +36,6 @@ jobs:
           elif [ -n "$IN_DATE" ]; then
             python daily.py --date "$IN_DATE"
           else
-            python daily.py
+            D=$(python -c "import daily; day=int(open('current_day.txt').read().strip()); print(daily.CAL[day-1])")
+            python daily.py --date "$D"
           fi
