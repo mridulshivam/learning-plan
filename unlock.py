@@ -1,5 +1,6 @@
 import os
 import re
+
 import daily
 
 tracks = daily.load()
@@ -19,17 +20,21 @@ if not os.path.exists(index_path):
         f.write("# Study Notes Index\n\n| Day | Note File | Topics Covered |\n|---|---|---|\n")
 
 unlocked = False
+
 while current_day <= total_days:
     pattern = re.compile(rf"^day[-_ ]?0*{current_day}\.(md|pdf)$", re.IGNORECASE)
     note_file = None
     fname_found = None
+
     if os.path.isdir("notes"):
         for fname in os.listdir("notes"):
             if pattern.match(fname):
                 note_file = os.path.join("notes", fname)
                 fname_found = fname
                 break
+
     min_bytes = 1024 if (note_file and note_file.lower().endswith(".pdf")) else 50
+
     if note_file and os.path.getsize(note_file) > min_bytes:
         topics = [
             f"**{t}:** {e['topic'] if e else 'DSA mastery: revision and new problems'}"
