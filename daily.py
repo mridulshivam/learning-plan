@@ -17,17 +17,20 @@ from pathlib import Path
 from urllib.parse import quote_plus
 from zoneinfo import ZoneInfo
 
-START = date(2026, 12, 6)  # Day 1: Sunday 6 Dec 2026 (one-off study Sunday)
-WEEK1 = date(2026, 12, 7)  # Monday that opens Week 1
-EXTRA_STUDY = {START}      # Sundays that are study days
+START = date(2026, 12, 14)  # Day 1: Monday 14 Dec 2026
+WEEK1 = START              # Monday that opens Week 1
 # Exams, holidays, travel: the curriculum pauses on these dates and the end date moves back.
 BREAKS = [
     # (date(2027, 4, 20), date(2027, 5, 5)),
 ]
+ML_DAYS_PER_TOPIC = 1  # 1 = learn and build in the same day (ends about 9 Nov 2027)
+                       # 2 = day 1 LEARN, day 2 BUILD (ends about 4 Apr 2028)
+BLOCK = 3              # study days per Python / SQL / ML block in the rotating slot
 HERE = Path(__file__).parent
 ORDER = ["PYTHON", "SQL", "ML", "DSA"]
 TITLES = {"PYTHON": "PYTHON", "SQL": "POSTGRESQL", "ML": "AI / ML", "DSA": "DSA (C++ AND PYTHON)"}
-DEFAULT_SPAN = {"ML": 2}  # ML topics: day 1 LEARN, day 2 BUILD (override with [1d])
+DEFAULT_SPAN = {"ML": ML_DAYS_PER_TOPIC}  # [1d] at the end of a curriculum line forces a single day
+NAMES = {"PYTHON": "Python", "SQL": "PostgreSQL", "ML": "AI/ML"}
 ITEMS_TITLE = {"PYTHON": "Questions to solve", "SQL": "Small project / hands-on work",
                "DSA": "LeetCode problems to solve"}
 TIPS = {
@@ -55,8 +58,6 @@ TAIL = {
 
 
 def is_off(d):
-    if d in EXTRA_STUDY:
-        return False
     return d.weekday() == 6 or any(a <= d <= b for a, b in BREAKS)
 
 
@@ -76,6 +77,7 @@ def load():
     tracks = {t: [] for t in ORDER}
     mod = None
     cnt = {}
+    cnt2 = {}
     text = (HERE / "curriculum.txt").read_text(encoding="utf-8")
     for raw in text.splitlines():
         line = raw.strip()
@@ -91,10 +93,14 @@ def load():
             span, line = int(m.group(1)), line[: m.start()]
         topic, _, probs = line.partition(" :: ")
         problems = [p.strip() for p in probs.split(";") if p.strip()]
+        span2 = span if (mod[0] != "ML" or m) else 2   # courses.txt counts ML topics as 2 days
+        c2 = cnt2.get(mod[:2], 0)
+        cnt2[mod[:2]] = c2 + span2
         for part in range(span):
             cnt[mod[:2]] = cnt.get(mod[:2], 0) + 1
             tracks[mod[0]].append(dict(module=mod[1], resources=mod[2], topic=topic.strip(),
-                                       problems=problems, part=part, span=span, mday=cnt[mod[:2]]))
+                                       problems=problems, part=part, span=span, mday=cnt[mod[:2]],
+                                       cday=c2 + 1 + (part if span == span2 else 0)))
     for t, v in tracks.items():
         for e in v:
             e["mlen"] = cnt[(t, e["module"])]
@@ -117,6 +123,62 @@ def load_courses():
 
 
 COURSES = load_courses()
+
+
+def build_schedule(tracks):
+    """One entry per study day. DSA runs every day. One rotating slot (Python, SQL, AI/ML) works in
+    blocks of BLOCK days: Python and SQL alternate until Python is finished, then AI/ML starts
+    (alternating with SQL if SQL is not finished yet) and runs alone once SQL is done."""
+    lens = {t: len(v) for t, v in tracks.items()}
+    pos = {"PYTHON": 0, "SQL": 0, "ML": 0}
+
+    def cands(p):
+        if p["PYTHON"] < lens["PYTHON"]:
+            return ["PYTHON"] + (["SQL"] if p["SQL"] < lens["SQL"] else [])
+        return (["ML"] if p["ML"] < lens["ML"] else []) + (["SQL"] if p["SQL"] < lens["SQL"] else [])
+
+    def pick(c, last):
+        if last in c and len(c) > 1:
+            return c[(c.index(last) + 1) % len(c)]
+        return c[0]
+
+    sched, last = [], None
+    while True:
+        c = cands(pos)
+        if not c:
+            break
+        t = pick(c, last)
+        shared = len(c) > 1
+        n = min(BLOCK, lens[t] - pos[t]) if shared else lens[t] - pos[t]
+        after = dict(pos)
+        after[t] += n
+        c2 = cands(after)
+        nxt = pick(c2, t) if c2 else None
+        for k in range(n):
+            sched.append(dict(slot=t, slot_idx=pos[t] + k, block_k=k + 1,
+                              block_n=n if shared else 0, next=nxt))
+        pos[t] += n
+        last = t
+    return sched
+
+
+def day_entries(tracks, sched, i):
+    """(track, entry) pairs for study day i (0-based). entry None means DSA mastery phase."""
+    s = sched[i]
+    out = []
+    if s["slot"]:
+        out.append((s["slot"], tracks[s["slot"]][s["slot_idx"]]))
+    dsa = tracks["DSA"]
+    out.append(("DSA", dsa[i] if i < len(dsa) else None))
+    return out
+
+
+def block_text(s):
+    nm = NAMES[s["slot"]]
+    if s["block_n"]:
+        nx = f", next block: {NAMES[s['next']]}" if s["next"] and s["block_k"] == s["block_n"] else ""
+        return f"{nm} block, day {s['block_k']} of {s['block_n']}{nx}"
+    return f"{nm} runs daily until it is finished"
 
 
 def course_for(track, module, mday):
@@ -155,17 +217,18 @@ def sec(track, label=None, module="", topic="", resources="", items_title="", it
                 course=course, pace=pace, search=search)
 
 
-def section(track, e):
+def section(track, e, block=""):
     tag = f" (part {e['part'] + 1}/{e['span']})" if e["span"] > 1 else ""
-    course = course_for(track, e["module"], e["mday"])
+    course = course_for(track, e["module"], e["cday"])
     short = re.split(r"[:(]", e["topic"])[0].strip()
     ctx = {"PYTHON": "python", "SQL": "postgresql"}.get(track, "")
     kw = dict(module=e["module"], topic=e["topic"] + tag, resources="" if course else e["resources"],
-              course=course, pace=f"Module day {e['mday']} of {e['mlen']}",
+              course=course, pace=f"Module day {e['mday']} of {e['mlen']}" + (f" | {block}" if block else ""),
               search=f"{short} {ctx} tutorial".replace("  ", " "))
     if track == "ML":
         tip = ML_PARTS[e["part"]] if e["span"] == 2 else \
-            "Single-day topic: learn and build in one sitting; push code and notes to GitHub."
+            ("Learn and build in one sitting: watch or read first (about half the time), then implement "
+             "or apply it on a small dataset, and push notes and code to GitHub.")
         return sec(track, tip_title="Today's work", tip=tip, **kw)
     if track == "DSA":
         return sec(track, items_title=ITEMS_TITLE["DSA"], links=e["problems"],
@@ -183,11 +246,15 @@ def dsa_revision(tracks, idx):
                "(LeetCode tag, NeetCode 150, Striver sheets, or Google/Amazon lists).")
 
 
-def review_sections(tracks, today):
-    week = [i for i, d in enumerate(CAL) if today - timedelta(days=7) <= d < today]
+def review_sections(tracks, sched, today):
+    week = [i for i, d in enumerate(CAL[:len(sched)]) if today - timedelta(days=7) <= d < today]
+    got = {t: [] for t in ORDER}
+    for i in week:
+        for t, e in day_entries(tracks, sched, i):
+            got[t].append(e["topic"] if e else "DSA mastery: revision and new problems")
     secs = []
     for t in ORDER:
-        topics = list(dict.fromkeys(tracks[t][i]["topic"] for i in week if i < len(tracks[t])))
+        topics = list(dict.fromkeys(got[t]))
         if topics:
             secs.append(sec(t, module="Sunday review", bullets_title="This week you covered", bullets=topics))
     secs.append(sec("DSA", label="TODAY'S CHECKLIST", module="about 3 hours", bullets_title="Do these", bullets=[
@@ -249,10 +316,10 @@ def render_html(head, secs, footer, repo):
             cs = x["course"]
             p.append(lab("Watch this (one course, stay on it)", c))
             p.append(f'<div style="font:600 15px/1.4 Arial,sans-serif"><a href="{H.escape(yt(cs["query"]))}" '
-                     f'style="color:{c}">▶ {H.escape(cs["title"])}</a></div>')
+                     f'style="color:{c}">&#9654; {H.escape(cs["title"])}</a></div>')
             p.append(f'<div style="font:13px/1.5 Arial,sans-serif;color:#475569;margin-top:4px">{H.escape(cs["note"])}</div>')
             p.append(f'<div style="font:12px Arial,sans-serif;color:#64748b;margin-top:4px">{H.escape(x["pace"])}'
-                     f' · <a href="{H.escape(yt_video(x["search"]))}" style="color:#64748b">'
+                     f' &middot; <a href="{H.escape(yt_video(x["search"]))}" style="color:#64748b">'
                      f'topic not in the course? search YouTube</a></div>')
         elif x["resources"]:
             p.append(lab("Resources", c))
@@ -275,7 +342,7 @@ def render_html(head, secs, footer, repo):
             p.append(f'<div style="font:14px/1.5 Arial,sans-serif;color:#334155">{H.escape(x["tip"])}</div>')
         cards.append(f'<div style="background:#f8fafc;border-radius:8px;padding:16px 18px;margin:0 0 18px;'
                      f'border:1px solid #e2e8f0">{"".join(p)}</div>')
-    link = (f' · <a href="https://github.com/{repo}/blob/main/SYLLABUS.md" '
+    link = (f' &middot; <a href="https://github.com/{repo}/blob/main/SYLLABUS.md" '
             f'style="color:#2563eb">Full syllabus</a>') if repo else ""
     return (f'<div style="max-width:640px;margin:0 auto;padding:8px;background:#ffffff">'
             f'<div style="background:#0f172a;color:#ffffff;border-radius:8px;padding:16px 18px;margin:0 0 18px;'
@@ -298,25 +365,56 @@ def send_email(subject, text, html_body):
     return True
 
 
-def write_syllabus(tracks, total, end):
+def write_syllabus(tracks, sched, total, end):
+    when = {t: {} for t in tracks}
+    for i, sd in enumerate(sched):
+        when[sd["slot"]][sd["slot_idx"]] = i
+    for i in range(min(len(tracks["DSA"]), total)):
+        when["DSA"][i] = i
+    fin = {t: CAL[max(when[t].values())] for t in tracks if when[t]}
+    ml_start = CAL[min(when["ML"].values())]
     out = ["# Learning syllabus", "",
-           f"Start {START:%a %d %b %Y}, end {end:%a %d %b %Y}, {total} study days "
-           "(Mon-Sat; Sundays are review days).", ""]
+           f"Start {START:%a %d %b %Y}, end {end:%a %d %b %Y}, {total} study days (Mon-Sat; Sundays are review days).", "",
+           "## How the schedule works", "",
+           "- DSA (C++ and Python) every study day.",
+           f"- One more subject each day, in blocks of {BLOCK} days: Python and PostgreSQL take turns until Python is finished, "
+           "then AI/ML starts (taking turns with PostgreSQL if it is not done yet) and then runs on its own.",
+           f"- Python finishes {fin['PYTHON']:%d %b %Y}, PostgreSQL {fin['SQL']:%d %b %Y}, "
+           f"AI/ML starts {ml_start:%d %b %Y} and finishes {fin['ML']:%d %b %Y}.",
+           f"- DSA core topics finish {fin['DSA']:%d %b %Y}; after that DSA continues daily as a mastery phase.",
+           f"- AI/ML pacing: {ML_DAYS_PER_TOPIC} day(s) per topic.", "",
+           "## Timeline of blocks", ""]
+    runs = []
+    for i, sd in enumerate(sched):
+        e = tracks[sd["slot"]][sd["slot_idx"]]
+        key = (sd["slot"], e["module"])
+        if runs and runs[-1]["key"] == key and runs[-1]["b"] == i - 1:
+            runs[-1]["b"] = i
+            runs[-1]["m2"] = e["mday"]
+        else:
+            runs.append(dict(key=key, a=i, b=i, m1=e["mday"], m2=e["mday"]))
+    for r in runs:
+        tr, mod = r["key"]
+        out.append(f"- {CAL[r['a']]:%d %b} to {CAL[r['b']]:%d %b %Y} | {NAMES[tr]} | {mod} (module days {r['m1']}-{r['m2']})")
     for t in ORDER:
         out += ["", f"## {TITLES[t]}"]
         cur = None
         for i, e in enumerate(tracks[t]):
+            if i not in when[t]:
+                continue
             if e["module"] != cur:
                 cur = e["module"]
-                last = max(j for j, x in enumerate(tracks[t]) if x["module"] == cur)
-                out += ["", f"### {cur}: {CAL[i]:%d %b %Y} to {CAL[last]:%d %b %Y}"]
+                idxs = [j for j, x in enumerate(tracks[t]) if x["module"] == cur and j in when[t]]
+                out += ["", f"### {cur}: {CAL[when[t][idxs[0]]]:%d %b %Y} to {CAL[when[t][idxs[-1]]]:%d %b %Y}"]
                 for frm, cs in COURSES.get((t, cur), []):
-                    out.append(f"Watch from {CAL[i + frm - 1]:%d %b}: [{cs['title']}]({yt(cs['query'])})")
+                    j = next((k for k in idxs if tracks[t][k]["cday"] >= frm), None)
+                    if j is not None:
+                        out.append(f"Watch from {CAL[when[t][j]]:%d %b}: [{cs['title']}]({yt(cs['query'])})")
                 out += [f"Extra reading (optional): {e['resources']}", ""]
             if e["part"] == 0:
                 extra = f" ({e['span']} days)" if e["span"] > 1 else ""
                 probs = (" | " + "; ".join(e["problems"])) if (t == "DSA" and e["problems"]) else ""
-                out.append(f"- {CAL[i]:%d %b}: {e['topic']}{extra}{probs}")
+                out.append(f"- {CAL[when[t][i]]:%d %b}: {e['topic']}{extra}{probs}")
     (HERE / "SYLLABUS.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Wrote SYLLABUS.md ({total} study days, ends {end:%a %d %b %Y})")
 
@@ -329,10 +427,11 @@ def main():
     a = ap.parse_args()
 
     tracks = load()
-    total = max(len(v) for v in tracks.values())
+    sched = build_schedule(tracks)
+    total = len(sched)
     end = CAL[total - 1]
     if a.syllabus:
-        return write_syllabus(tracks, total, end)
+        return write_syllabus(tracks, sched, total, end)
 
     today = date.fromisoformat(a.date) if a.date else datetime.now(ZoneInfo("Asia/Kolkata")).date()
     if today < START:
@@ -347,27 +446,17 @@ def main():
         secs = [sec("DSA", label="BREAK", topic="Rest day", tip_title="Note",
                     tip="No tasks today. The plan resumes on the next study day and the end date has moved.")]
     elif is_off(today):
-        head, secs = f"Week {(today - WEEK1).days // 7 + 1} review", review_sections(tracks, today)
+        head, secs = f"Week {(today - WEEK1).days // 7 + 1} review", review_sections(tracks, sched, today)
     else:
         secs = []
-        for t in ORDER:
-            if idx < len(tracks[t]):
-                secs.append(section(t, tracks[t][idx]))
-            elif t == "DSA":
+        for t, e in day_entries(tracks, sched, idx):
+            if e is None:
                 secs.append(dsa_revision(tracks, idx))
             else:
-                if t in ("PYTHON", "SQL"):
-                    base = tracks[t]
-                    e = base[(idx - len(base)) % len(base)]
-                    secs.append(sec(t, module="Revision phase", topic="Revise: " + e["topic"],
-                                    items_title="Redo from memory, no old code", items=e["problems"][:2],
-                                    tip_title="Then", tip=REVTIP[t]))
-                else:
-                    secs.append(sec(t, module="Track complete", tip_title="Use this slot", tip=TAIL[t]))
+                secs.append(section(t, e, block_text(sched[idx]) if t != "DSA" else ""))
         head = f"Day {idx + 1} of {total}"
-    now_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    footer = f"{now_ist:%A %d %b %Y} | {left} study days left"
-    subject = f"{head} | {now_ist:%a %d %b}"
+    footer = f"{today:%A %d %b %Y} | course ends {end:%d %b %Y} | {left} study days left"
+    subject = f"{head} | {today:%a %d %b}"
     text = render_text(head, secs, footer)
     page = render_html(head, secs, footer, os.environ.get("GITHUB_REPOSITORY", ""))
     print(text)

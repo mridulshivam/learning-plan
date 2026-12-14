@@ -3,7 +3,8 @@ import re
 import daily
 
 tracks = daily.load()
-total_days = max(len(v) for v in tracks.values())
+sched = daily.build_schedule(tracks)
+total_days = len(sched)
 
 with open("current_day.txt", "r") as f:
     current_day = int(f.read().strip())
@@ -22,26 +23,21 @@ while current_day <= total_days:
     pattern = re.compile(rf"^day[-_ ]?0*{current_day}\.(md|pdf)$", re.IGNORECASE)
     note_file = None
     fname_found = None
-
     if os.path.isdir("notes"):
         for fname in os.listdir("notes"):
             if pattern.match(fname):
                 note_file = os.path.join("notes", fname)
                 fname_found = fname
                 break
-
     min_bytes = 1024 if (note_file and note_file.lower().endswith(".pdf")) else 50
     if note_file and os.path.getsize(note_file) > min_bytes:
-        idx = current_day - 1
         topics = [
-            f"**{t}:** {tracks[t][idx]['topic']}"
-            for t in daily.ORDER
-            if idx < len(tracks[t])
+            f"**{t}:** {e['topic'] if e else 'DSA mastery: revision and new problems'}"
+            for t, e in daily.day_entries(tracks, sched, current_day - 1)
         ]
         row = f"| Day {current_day} | [{fname_found}](notes/{fname_found}) | {' ; '.join(topics)} |\n"
         with open(index_path, "a", encoding="utf-8") as f:
             f.write(row)
-
         print(f"Found {note_file}. Logged to NOTES_INDEX.md and unlocked Day {current_day + 1}!")
         current_day += 1
         unlocked = True
