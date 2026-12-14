@@ -1,5 +1,7 @@
+Daily
+ · YML
 name: daily-learning-plan
-
+ 
 on:
   schedule:
     - cron: "17 0 * * *"
@@ -13,7 +15,7 @@ on:
         description: "OR a date, e.g. 2026-12-07 (leave empty for current_day.txt)"
         required: false
         default: ""
-
+ 
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -31,14 +33,14 @@ jobs:
           IN_DATE: ${{ github.event.inputs.date }}
         run: |
           if [ -n "$IN_DAY" ]; then
-            D=$(python -c "import daily,os; total=max(len(v) for v in daily.load().values()); day=int(os.environ['IN_DAY']); print(daily.CAL[day-1] if 1 <= day <= total else '')")
+            D=$(python -c "import daily,os; total=len(daily.build_schedule(daily.load())); day=int(os.environ['IN_DAY']); print(daily.CAL[day-1] if 1 <= day <= total else '')")
             [ -n "$D" ] && python daily.py --date "$D" || echo "Day $IN_DAY is out of range."
           elif [ -n "$IN_DATE" ]; then
             python daily.py --date "$IN_DATE"
           else
             TODAY=$(TZ=Asia/Kolkata date +%F)
             if python -c "import daily,sys; from datetime import date; sys.exit(not daily.is_off(date.fromisoformat('$TODAY')))"; then python daily.py; exit 0; fi
-            D=$(python -c "import daily; total=max(len(v) for v in daily.load().values()); day=int(open('current_day.txt').read().strip()); print(daily.CAL[day-1] if 1 <= day <= total else '')")
+            D=$(python -c "import daily; total=len(daily.build_schedule(daily.load())); day=int(open('current_day.txt').read().strip()); print(daily.CAL[day-1] if 1 <= day <= total else '')")
             if [ -n "$D" ]; then
               python daily.py --date "$D"
             else
